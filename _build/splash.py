@@ -23,10 +23,10 @@ sub('''    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Hina+Mincho&display=swap" rel="stylesheet">''',
 '''    <link rel="preload" href="assets/fonts/hina-mincho-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="assets/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/albert-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <style>
         @font-face { font-family: 'Hina Mincho'; font-style: normal; font-weight: 400; font-display: block; src: url(assets/fonts/hina-mincho-latin-400-normal.woff2) format('woff2'); }
-        @font-face { font-family: 'Archivo'; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/fonts/archivo-latin-400-normal.woff2) format('woff2'); }
+        @font-face { font-family: 'Albert Sans'; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/fonts/albert-sans-latin-400-normal.woff2) format('woff2'); }
         @font-face { font-family: 'IBM Plex Sans Arabic'; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF; }
     </style>''')
 
@@ -36,7 +36,7 @@ sub('    </style>\n</head>', '''
         .enter {
             position: absolute; left: 0; right: 0; bottom: max(40px, 9vh); z-index: 4;
             margin: 0; text-align: center; color: #000;
-            font: 400 15px/1.6 'Archivo', system-ui, sans-serif; letter-spacing: .02em;
+            font: 400 15px/1.6 'Albert Sans', system-ui, sans-serif; letter-spacing: .02em;
             opacity: 0;
             animation: enterIn 1.4s steps(8, end) forwards;
             animation-delay: 5.4s;
@@ -50,6 +50,7 @@ sub('    </style>\n</head>', '''
         .enter .sep { margin: 0 10px; }
         @keyframes enterIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
         h1 { view-transition-name: wordmark; }
+        ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: .42s; }
         @view-transition { navigation: auto; }
         @media (prefers-reduced-motion: reduce) {
             .enter { animation: none; opacity: 1; }
@@ -125,8 +126,19 @@ sub("document.querySelectorAll('body, .video-overlay, #background-video, h1, .l-
 sub("new FontFace('Hina Mincho', 'url(https://fonts.gstatic.com/s/hinamincho/v15/2sDaZGBRhpXa2Jjz5w5LAGW8KbkVZTH4.woff2)')",
     "new FontFace('Hina Mincho', 'url(assets/fonts/hina-mincho-latin-400-normal.woff2)')")
 sub("""            // Fallback in case resources take too long""",
-"""            // Once the overlay has covered the cloth, stop decoding a video nobody can see
-            document.querySelector('.video-overlay').addEventListener('animationend', function() { video.pause(); });
+"""            // Once the overlay has covered the cloth, stop decoding a video nobody can see, and
+            // fetch the About page and its first screen so the way in opens at once
+            document.querySelector('.video-overlay').addEventListener('animationend', function() {
+                video.pause();
+                var about = document.querySelector('.enter a').getAttribute('href');
+                [[about, 'document'], ['assets/site.css', 'style'], ['assets/fonts.css', 'style'], ['assets/site.js', 'script'],
+                 [innerWidth / innerHeight <= .75 ? 'assets/media/poster-port.webp' : 'assets/media/poster-land.webp', 'image'],
+                 ['assets/img/mohamed-640.webp', 'image']].forEach(function (r) {
+                    var l = document.createElement('link'); l.rel = 'prefetch'; l.href = r[0]; l.as = r[1]; document.head.appendChild(l);
+                });
+            });
+            // the About page then shows the logo already drawn, since it was just played here
+            try { sessionStorage.setItem('tl-mark', '1'); } catch (e) {}
             if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { video.pause(); }
 
             // Fallback in case resources take too long""")
