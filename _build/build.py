@@ -4,18 +4,12 @@ Usage: python3 build.py OUT_DIR [--preview]
 --preview adds the body-font picker and writes links with index.html so the
 pages also work where folders don't resolve to index.html."""
 import json, sys, html, pathlib
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import logo
 
 OUT = pathlib.Path(sys.argv[1]); PREVIEW = '--preview' in sys.argv
 SITE = 'https://thoughtl.com'
 E = html.escape
-
-def mark(tag='span', cls='mark', label=None, delay=None):
-    st = f' style="--d:{delay}"' if delay else ''
-    aria = f' role="img" aria-label="{E(label)}"' if label else ' aria-hidden="true"'
-    rays = ''.join('<span class="ray">-</span>' for _ in range(5))
-    return (f'<{tag} class="{cls}" dir="ltr"{aria}{st}><span aria-hidden="true">thought</span>'
-            f'<span class="l" aria-hidden="true">l<span class="rays">{rays}</span></span>'
-            f'<span class="dot" aria-hidden="true">.</span></{tag}>')
 
 EN = dict(
   lang='en', dir='ltr', path='/about/', depth='../',
@@ -195,6 +189,7 @@ def ld(d):
     return json.dumps(g, ensure_ascii=False, indent=1)
 
 def page(d):
+    PREVIEW_HEAD = ";for(const k of ['header','contact','footer','sky']){var v=localStorage.getItem('v-'+k);if(v&&v!=='auto')document.documentElement.dataset[k]=v}" if PREVIEW else ''
     P = d['depth']; ar = d['lang'] == 'ar'
     nav = ''.join(f'<li><a href="{h}">{t}</a></li>' for h, t in d['nav'])
     facts = ''.join(f'<li data-reveal><b dir="ltr">{b}</b><span>{s}</span></li>' for b, s in d['facts'])
@@ -237,16 +232,19 @@ def page(d):
 <link rel="icon" href="{P}assets/img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="{P}assets/img/apple-touch-icon.png">
 <link rel="manifest" href="{P}site.webmanifest">
-<link rel="preload" href="{P}assets/fonts/hina-mincho-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{P}assets/fonts/{'ibm-plex-sans-arabic-arabic-400-normal' if ar else 'albert-sans-latin-400-normal'}.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{P}assets/media/{'poster-land'}.webp" as="image" media="(min-aspect-ratio: 3/4)">
+<link rel="preload" href="{P}assets/media/poster-port.webp" as="image" media="(max-aspect-ratio: 3/4)">
 <link rel="stylesheet" href="{P}assets/fonts.css">
 <link rel="stylesheet" href="{P}assets/site.css">
-<script>try{{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem('motion')==='off')document.documentElement.classList.add('paused')}}catch(e){{}}</script>
+<script>try{{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem('motion')==='off')document.documentElement.classList.add('paused'){PREVIEW_HEAD}}}catch(e){{}}</script>
 <script type="application/ld+json">
 {ld(d)}
 </script>
 </head>
 <body>
 <a class="skip" href="#main">{d['skip']}</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="tl-blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="28"/></filter></svg>
 <div class="cloth" aria-hidden="true">
   <video muted playsinline loop autoplay preload="metadata" poster="{P}assets/media/poster-land.webp">
     <source src="{P}assets/media/cloth-port.webm" type="video/webm" media="(max-aspect-ratio: 3/4)">
@@ -257,7 +255,7 @@ def page(d):
 </div>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="{link(d,'home')}" aria-label="{d['home']}">{mark(delay='.6s')}</a>
+    <a class="brand" href="{link(d,'home')}" aria-label="{d['home']}">{logo.svg(label=None).replace('<svg class="mark"', '<svg class="mark" style="--d:.6s"')}</a>
     <nav class="sections" aria-label="{'أقسام الصفحة' if ar else 'On this page'}"><ul style="display:contents;list-style:none;margin:0;padding:0">{nav}</ul></nav>
     <div class="tools">
       <a class="lang" href="{link(d, other_lang)}" lang="{other_lang}" hreflang="{other_lang}">{other_label}</a>
@@ -269,7 +267,7 @@ def page(d):
 </header>
 <main id="main">
   <section class="cover">
-    <div class="centre">{mark()}</div>
+    <div class="centre">{logo.svg(label=None)}</div>
     <div class="wrap grid foot">
       <h1>{d['h1']}</h1>
       <p class="lead">{d['lead']}</p>
@@ -345,6 +343,10 @@ def page(d):
   <section class="contact" id="contact" aria-labelledby="ct-h">
     <div class="wrap">
       <div class="card" data-reveal>
+        <video class="film" muted loop playsinline preload="none" poster="{P}assets/media/poster-land.webp" aria-hidden="true" tabindex="-1">
+          <source src="{P}assets/media/cloth-land.webm" type="video/webm">
+          <source src="{P}assets/media/cloth-land.mp4" type="video/mp4">
+        </video>
         <h2 id="ct-h">{d['contact_h']}</h2>
         <p>{d['contact_p']}</p>
         <p><a class="mail" href="mailto:mohamed@haddi.me" dir="ltr">mohamed@haddi.me</a></p>
@@ -353,8 +355,16 @@ def page(d):
   </section>
 </main>
 <footer class="site">
+  <svg class="scene" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+    <defs><linearGradient id="tl-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky-top,#c9bfb0)"/><stop offset="1" style="stop-color:var(--sky-bottom,#ece7de)"/></linearGradient></defs>
+    <rect width="1440" height="600" fill="url(#tl-sky)"/>
+    <g class="body" transform="translate(720 260)"><g class="sun-rays"><line x1="-40.0" y1="-0.0" x2="-60.0" y2="-0.0"/><line x1="-28.3" y1="-28.3" x2="-42.4" y2="-42.4"/><line x1="-0.0" y1="-40.0" x2="-0.0" y2="-60.0"/><line x1="28.3" y1="-28.3" x2="42.4" y2="-42.4"/><line x1="40.0" y1="-0.0" x2="60.0" y2="-0.0"/></g><circle r="24" style="fill:var(--sun,#fbf8f2)"/></g>
+    <rect y="430" width="1440" height="170" style="fill:var(--sea,#c8bdad)"/>
+    <path class="wave" style="--t:0s;animation:none" d="M0 430H2880"/>
+    <path class="wave" style="--t:60s" d="M0 492 q45 -2.5 90 0 t90 0 q45 -2.5 90 0 t90 0 q45 -2.5 90 0 t90 0 q45 -2.5 90 0 t90 0 q45 -2.5 90 0 t90 0 q45 -2.5 90 0 t90 0 q45 -2.5 90 0 t90 0 q45 -2.5 90 0 t90 0 q45 -2.5 90 0 t90 0 q45 -2.5 90 0 t90 0 q45 -2.5 90 0 t90 0 q45 -2.5 90 0 t90 0 q45 -2.5 90 0 t90 0 q45 -2.5 90 0 t90 0 q45 -2.5 90 0 t90 0 q45 -2.5 90 0 t90 0"/><path class="wave" style="--t:44s" d="M0 518 q45 -3.5 90 0 t90 0 q45 -3.5 90 0 t90 0 q45 -3.5 90 0 t90 0 q45 -3.5 90 0 t90 0 q45 -3.5 90 0 t90 0 q45 -3.5 90 0 t90 0 q45 -3.5 90 0 t90 0 q45 -3.5 90 0 t90 0 q45 -3.5 90 0 t90 0 q45 -3.5 90 0 t90 0 q45 -3.5 90 0 t90 0 q45 -3.5 90 0 t90 0 q45 -3.5 90 0 t90 0 q45 -3.5 90 0 t90 0 q45 -3.5 90 0 t90 0 q45 -3.5 90 0 t90 0"/><path class="wave" style="--t:32s" d="M0 552 q45 -4.5 90 0 t90 0 q45 -4.5 90 0 t90 0 q45 -4.5 90 0 t90 0 q45 -4.5 90 0 t90 0 q45 -4.5 90 0 t90 0 q45 -4.5 90 0 t90 0 q45 -4.5 90 0 t90 0 q45 -4.5 90 0 t90 0 q45 -4.5 90 0 t90 0 q45 -4.5 90 0 t90 0 q45 -4.5 90 0 t90 0 q45 -4.5 90 0 t90 0 q45 -4.5 90 0 t90 0 q45 -4.5 90 0 t90 0 q45 -4.5 90 0 t90 0 q45 -4.5 90 0 t90 0"/>
+  </svg>
   <div class="wrap">
-    <span class="big">{mark(cls='mark still')}</span>
+    <span class="big">{logo.svg(label=None)}</span>
     <div class="row">
       <span>{d['footer_co']}</span>
       <span>{d['footer_priv']}</span>

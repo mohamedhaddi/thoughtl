@@ -1,7 +1,7 @@
 /* thoughtl: shared styles for the About pages.
    Brand: thoughtl.com homepage (Hina Mincho wordmark, cloth video, #e0e0e0 ground, black ink).
    Layout source: ecrin.digital/about, squared off, spaced out, headline moved to the cover's foot.
-   Body type source: givrestudio.com/about (Archivo). */
+   Body type: Albert Sans, his pick (Dec 20). */
 
 :root{
   color-scheme:light;
@@ -23,7 +23,7 @@
   --night-muted:#c8bdad;
 
   --display:"Hina Mincho","Iowan Old Style",Georgia,serif;
-  --body:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:"Albert Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --body-ar:"IBM Plex Sans Arabic",var(--body);
   --display-ar:"Amiri","Noto Naskh Arabic",var(--display);
 
@@ -41,7 +41,7 @@
     --veil:color-mix(in srgb,#2a2622 84%,transparent);
     --card:color-mix(in srgb,#38342f 80%,transparent);
     --cover-filter:brightness(.3);
-    --card-poster:url(media/poster-land.webp);--night:#e8e2d7;--night-ink:#000;--night-muted:#2e2a26;--card-poster-o:.5;
+    --night:#e8e2d7;--night-ink:#000;--night-muted:#2e2a26;--card-filter:none;--card-o:.5;--card-quiet-o:.4;
   }
 }
 :root[data-theme=dark]{
@@ -51,7 +51,7 @@
   --veil:color-mix(in srgb,#2a2622 84%,transparent);
   --card:color-mix(in srgb,#38342f 80%,transparent);
   --cover-filter:brightness(.3);
-  --card-poster:url(media/poster-land.webp);--night:#e8e2d7;--night-ink:#000;--night-muted:#2e2a26;--card-poster-o:.5;
+  --night:#e8e2d7;--night-ink:#000;--night-muted:#2e2a26;--card-filter:none;--card-o:.5;--card-quiet-o:.4;
 }
 
 *{box-sizing:border-box;min-width:0}
@@ -69,65 +69,68 @@ a:hover{text-decoration-thickness:2px}
 @media (max-width:904px){.grid{grid-template-columns:repeat(8,minmax(0,1fr))}}
 @media (max-width:599px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));--gutter:16px}}
 
-/* the cloth: one video behind the whole page */
-.cloth{position:fixed;inset:0;z-index:-2;overflow:hidden;background:var(--ground)}
-.cloth video,.cloth img{position:absolute;inset:-3%;width:106%;height:106%;max-width:none;object-fit:cover;filter:var(--cover-filter);transform:scale(calc(1 + var(--p,0) * .05));transition:filter .6s}
+/* the cloth: one video behind the whole page. Its poster is the first frame, so the cloth is
+   there before the video loads. A veil of the ground thickens as you scroll (--v), instead of
+   each section having its own background, so nothing draws a seam. */
+.cloth{position:fixed;inset:0;z-index:-2;overflow:hidden;background:var(--ground) var(--poster) center/cover no-repeat;--poster:url(media/poster-land.webp)}
+@media (max-aspect-ratio:3/4){.cloth{--poster:url(media/poster-port.webp)}}
+.cloth video{position:absolute;inset:-3%;width:106%;height:106%;max-width:none;object-fit:cover;filter:var(--cover-filter);transform:scale(calc(1 + var(--p,0) * .05));transition:filter .6s}
+.cloth::after{content:"";position:absolute;inset:0;background:var(--ground);opacity:calc(var(--v,0) * .86);transition:background-color .6s}
+:root[data-theme=dark] .cloth{--poster:url(media/poster-land-dark.webp)}
+@media (max-aspect-ratio:3/4){:root[data-theme=dark] .cloth{--poster:url(media/poster-port-dark.webp)}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .cloth{--poster:url(media/poster-land-dark.webp)}}
+@media (prefers-color-scheme:dark) and (max-aspect-ratio:3/4){:root:not([data-theme=light]) .cloth{--poster:url(media/poster-port-dark.webp)}}
 
-/* header */
-.top{position:fixed;inset:0 0 auto;z-index:20;transition:background-color .4s}
-.top.solid{background:var(--veil);backdrop-filter:none}
+/* header: transparent over the cover; once you scroll it settles on the ground.
+   Three versions to try (data-header on <html>): hide (default) slides away going down and
+   comes back going up, solid stays, glass is a frosted bar. Links carry no boxes, only a line. */
+.top{position:fixed;inset:0 0 auto;z-index:20;transition:transform .48s var(--step),background-color .4s,box-shadow .4s}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
-.brand{font:400 30px/1 var(--display);text-decoration:none;display:inline-flex;align-items:baseline;padding-block:8px}
-nav.sections{display:flex;gap:2px;background:var(--veil);padding:4px;border-radius:var(--radius)}
-nav.sections a{padding:9px 14px;font-size:15px;text-decoration:none;border-radius:var(--radius)}
-nav.sections a:hover{background:var(--card)}
-.tools{display:flex;align-items:center;gap:8px}
-.tools a.lang{font-size:15px;padding:10px 8px;text-decoration:none}
+.top.solid{background:var(--ground);box-shadow:0 1px 0 var(--rule)}
+:root[data-header=glass] .top.solid{background:color-mix(in srgb,var(--ground) 62%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.15);backdrop-filter:blur(18px) saturate(1.15)}
+:root:not([data-header=solid]):not([data-header=glass]) .top.away{transform:translateY(-100%)}
+.top:focus-within{transform:none!important}
+.brand{display:inline-flex;align-items:center;font-size:30px;text-decoration:none;color:var(--ink);padding-block:10px}
+nav.sections{display:flex;gap:4px}
+nav.sections a,.tools a.lang{position:relative;padding:12px;font-size:15px;text-decoration:none}
+nav.sections a::after,.tools a.lang::after{content:"";position:absolute;inset-inline:12px;bottom:8px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .4s var(--step)}
+:root[dir=rtl] nav.sections a::after,:root[dir=rtl] .tools a.lang::after{transform-origin:right}
+nav.sections a:hover::after,nav.sections a:focus-visible::after,.tools a.lang:hover::after,.tools a.lang:focus-visible::after{transform:scaleX(1)}
+.tools{display:flex;align-items:center;gap:4px}
 .tools a.lang:lang(ar){font-family:var(--body-ar)}
-.icon{inline-size:44px;block-size:44px;display:inline-grid;place-items:center;background:none;border:0;color:inherit;cursor:pointer;border-radius:var(--radius);padding:0}
-.icon:hover{background:var(--card)}
+.icon{inline-size:44px;block-size:44px;display:inline-grid;place-items:center;background:none;border:0;color:inherit;cursor:pointer;padding:0;opacity:.72;transition:opacity .3s}
+.icon:hover,.icon:focus-visible{opacity:1}
 .icon svg{width:20px;height:20px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;background:var(--ink);color:var(--ground);text-decoration:none;font-weight:600;font-size:15px;border-radius:var(--radius);transition:opacity .3s}
-.btn:hover{opacity:.85}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;margin-inline-start:8px;background:var(--ink);color:var(--ground);text-decoration:none;font-weight:600;font-size:15px;transition:opacity .3s}
+.btn:hover{opacity:.82}
 @media (max-width:1023px){nav.sections{display:none}}
-@media (max-width:420px){.top .wrap{gap:4px;padding-inline:16px}.tools{gap:0}.brand{font-size:26px}.tools a.lang{padding:10px 6px;font-size:14px}.btn{padding:0 12px;font-size:14px}}
+@media (max-width:420px){.top .wrap{gap:4px;padding-inline:16px}.tools{gap:0}.brand{font-size:26px}.tools a.lang{padding:10px 6px;font-size:14px}.tools a.lang::after{inset-inline:6px}.btn{padding:0 12px;font-size:14px;margin-inline-start:4px}}
 
-/* the logo: the homepage's own rays and falling dot, in em so it works at any size */
-.mark{unicode-bidi:isolate;direction:ltr;position:relative;display:inline-block;font-family:var(--display);font-weight:400;white-space:nowrap}
-.mark .l{position:relative;display:inline-block}
-.mark .rays{position:absolute;inset:0 0 auto;height:0}
-.mark .ray{position:absolute;right:.325em;top:-.25em;line-height:1;transform-origin:160% 75%;opacity:0}
-.mark .dot{display:inline-block;position:relative;opacity:0;transform-origin:bottom center}
-.mark.play .ray{animation:spreadRays 2s cubic-bezier(.25,.1,.25,1) forwards}
-.mark.play .ray:nth-child(1){--r:0deg;animation-delay:calc(var(--d,0s) + .5s)}
-.mark.play .ray:nth-child(2){--r:45deg;animation-delay:calc(var(--d,0s) + .6s)}
-.mark.play .ray:nth-child(3){--r:90deg;animation-delay:calc(var(--d,0s) + .7s)}
-.mark.play .ray:nth-child(4){--r:135deg;animation-delay:calc(var(--d,0s) + .8s)}
-.mark.play .ray:nth-child(5){--r:180deg;animation-delay:calc(var(--d,0s) + .9s)}
-.mark.play .dot{animation:fallDot 1.5s ease-out forwards;animation-delay:calc(var(--d,0s) + 1.9s)}
-.mark.still .ray{opacity:1;transform:rotate(var(--r))}
-.mark.still .ray:nth-child(1){--r:0deg}.mark.still .ray:nth-child(2){--r:45deg}.mark.still .ray:nth-child(3){--r:90deg}.mark.still .ray:nth-child(4){--r:135deg}.mark.still .ray:nth-child(5){--r:180deg}
-.mark.still .dot{opacity:1}
-@keyframes spreadRays{
-  0%{transform:rotate(0);opacity:0;color:#ffb700;text-shadow:0 0 10px rgba(255,183,0,.9),0 0 20px rgba(255,183,0,.6)}
-  30%{opacity:.8;color:#ffb700;text-shadow:0 0 15px rgba(255,183,0,.8),0 0 25px rgba(255,183,0,.5)}
-  60%{opacity:.9;color:#ffc800;text-shadow:0 0 10px rgba(255,200,0,.6),0 0 15px rgba(255,200,0,.4)}
-  85%{color:#ffd700;text-shadow:0 0 5px rgba(255,200,0,.3)}
-  100%{transform:rotate(var(--r));opacity:1;color:var(--ink);text-shadow:none}
-}
-@keyframes fallDot{
-  0%{opacity:0;transform:translateY(-34%);color:#ffb700;text-shadow:0 0 10px rgba(255,183,0,.9),0 0 20px rgba(255,183,0,.6)}
-  20%{opacity:.8;color:#ffb700}
-  40%{opacity:1;color:#ffc100}
-  50%{opacity:1;transform:translateY(0) scale(1.08);color:#ffc800;text-shadow:0 0 6px rgba(255,200,0,.6)}
-  65%{transform:translateY(-6%) scale(.95);color:#d4b000;text-shadow:0 0 4px rgba(212,176,0,.4)}
-  75%{transform:translateY(0) scale(1.03);color:#a88c00;text-shadow:none}
-  85%{transform:translateY(-2%) scale(.98);color:color-mix(in srgb,#806b00 60%,var(--ink))}
-  100%{opacity:1;transform:none;color:var(--ink)}
-}
+/* the logo, drawn from Hina Mincho's own outlines with the rays where his logo files have them.
+   It plays the homepage's opening once a visit: rays fan out from the left, the dot drops.
+   The cover keeps the homepage's amber light; the header and footer play it in plain ink. */
+.mark{display:inline-block;height:1.453em;width:3.3735em;vertical-align:-.24em;overflow:visible;fill:currentColor;direction:ltr}
+.mark .core{fill:none;stroke:currentColor;stroke-width:49;stroke-linecap:round}
+.mark .halo{fill:none;stroke:#ffb700;stroke-width:120;stroke-linecap:round;opacity:0;filter:url(#tl-blur)}
+.mark .ray,.mark .dot{transform-box:view-box;transform-origin:0 0}
+.mark .ray{transform:rotate(var(--r))}
+.mark.play .word{animation:markIn 1.2s ease-out both;animation-delay:calc(var(--d,0s) + .1s)}
+.mark.play .ray{animation:fanQuiet 2s cubic-bezier(.25,.1,.25,1) both;animation-delay:calc(var(--d,0s) + .5s + var(--i) * .1s)}
+.mark.play .dot{animation:dropQuiet 1.3s ease-in both;animation-delay:calc(var(--d,0s) + 1.9s)}
+.mark.play.glow .ray{animation-name:fanGlow}
+.mark.play.glow .halo{animation:halo 2s ease-out both;animation-delay:calc(var(--d,0s) + .5s + var(--i) * .1s)}
+.mark.play.glow .dot{animation-name:dropGlow}
+@keyframes markIn{from{opacity:0}to{opacity:1}}
+@keyframes fanQuiet{0%{transform:rotate(0);opacity:0}30%{opacity:.8}100%{transform:rotate(var(--r));opacity:1}}
+@keyframes fanGlow{0%{transform:rotate(0);opacity:0;color:#ffb700}30%{opacity:.8;color:#ffb700}60%{opacity:.9;color:#ffc800}85%{color:#ffd700}100%{transform:rotate(var(--r));opacity:1;color:var(--ink)}}
+@keyframes halo{0%{opacity:0}30%{opacity:.55}60%{opacity:.35}100%{opacity:0}}
+@keyframes dropQuiet{0%{opacity:0;transform:translateY(-390px)}20%{opacity:.8}50%{opacity:1;transform:scale(1.08)}65%{transform:translateY(-69px) scale(.95)}75%{transform:scale(1.03)}85%{transform:translateY(-23px) scale(.98)}100%{opacity:1;transform:none}}
+@keyframes dropGlow{0%{opacity:0;transform:translateY(-390px);color:#ffb700}20%{opacity:.8;color:#ffb700}50%{opacity:1;transform:scale(1.08);color:#ffc800}65%{transform:translateY(-69px) scale(.95);color:#d4b000}75%{transform:scale(1.03);color:#a88c00}85%{transform:translateY(-23px) scale(.98)}100%{opacity:1;transform:none;color:var(--ink)}}
 
 /* cover: the cloth with the logo, the headline at its foot */
-.cover{background:linear-gradient(to top,color-mix(in srgb,var(--ground) 60%,transparent),transparent 48%);position:relative;min-height:max(560px,100svh);display:grid;grid-template-rows:1fr auto;padding-top:72px}
+.cover{position:relative;min-height:max(560px,100svh);display:grid;grid-template-rows:1fr auto;padding-top:72px}
+.cover::after{content:"";position:absolute;inset-inline:0;bottom:-240px;height:min(70%,640px);z-index:-1;pointer-events:none;
+  background:linear-gradient(to bottom,transparent,color-mix(in srgb,var(--ground) 60%,transparent) 40%,color-mix(in srgb,var(--ground) 60%,transparent) 62%,transparent)}
 .cover .centre{display:grid;place-items:center;transform:translateY(calc(var(--p,0) * -48px));opacity:calc(1 - var(--p,0) * 1.4)}
 .cover .mark{font-size:clamp(64px,10vw,140px);view-transition-name:wordmark}
 .cover .foot{padding-bottom:clamp(32px,6vh,72px);row-gap:20px;align-items:end}
@@ -137,8 +140,8 @@ nav.sections a:hover{background:var(--card)}
 @media (max-width:904px){.cover h1{grid-column:1/-1}.cover .lead{grid-column:1/span 6}}
 @media (max-width:599px){.cover .lead{grid-column:1/-1}}
 
-/* every section after the cover sits on a veil of the ground, so the cloth stays faintly in view */
-main>section:not(.cover){background:var(--veil);padding-block:calc(var(--section)/2)}
+/* sections sit on the veil, not on boxes of their own */
+main>section:not(.cover){padding-block:calc(var(--section)/2)}
 main>section:not(.cover):first-of-type{padding-top:var(--section)}
 .label{font-size:14px;color:var(--muted);margin:0 0 14px}
 h2{text-wrap:balance;font:400 clamp(32px,4vw,54px)/1.08 var(--display);margin:0 0 28px;letter-spacing:-.01em}
@@ -187,7 +190,7 @@ p{margin:0 0 16px;max-width:68ch}
 .work summary .plus{justify-self:end;width:14px;height:14px;position:relative}
 .work summary .plus::before,.work summary .plus::after{content:"";position:absolute;inset:6px 0 auto;height:1.5px;background:currentColor;transition:transform .35s var(--step)}
 .work summary .plus::after{transform:rotate(90deg)}
-.work details[open] .plus::after{transform:rotate(0)}
+.work details[open]:not(.closing) .plus::after{transform:rotate(0)}
 .work .body{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,6fr) minmax(0,3fr) 44px;gap:var(--gutter);padding:0 0 28px}
 .work .body p{grid-column:2;margin:0}
 @media (max-width:904px){
@@ -223,25 +226,46 @@ p{margin:0 0 16px;max-width:68ch}
 .faq summary .plus{flex:none;width:14px;height:14px;position:relative;margin-top:.45em}
 .faq summary .plus::before,.faq summary .plus::after{content:"";position:absolute;inset:6px 0 auto;height:1.5px;background:currentColor;transition:transform .35s var(--step)}
 .faq summary .plus::after{transform:rotate(90deg)}
-.faq details[open] .plus::after{transform:rotate(0)}
+.faq details[open]:not(.closing) .plus::after{transform:rotate(0)}
 .faq .ans{padding:0 0 24px;color:var(--muted)}
 .faq .ans ul,.faq .ans ol{margin:0;padding-inline-start:20px}
 .faq .ans li{margin-bottom:8px;max-width:68ch}
 @media (max-width:904px){.faq .list,.faq .intro{grid-column:1/-1}}
 
-/* contact: the homepage's opening frames, the cloth at night */
+/* contact: the homepage's opening frames, the cloth at night. Three versions to try
+   (data-contact): moving (default) plays the cloth dark inside the card while it is in view,
+   quiet shows a still of it, faint, and plain is the night colour alone. */
 .contact{padding-block:var(--section) calc(var(--section)/2)}
-.contact .card{position:relative;overflow:hidden;background:var(--night);color:var(--night-ink);padding:clamp(32px,6vw,88px);border-radius:var(--radius)}
-.contact .card::before{content:"";position:absolute;inset:0;background:var(--card-poster,url(media/poster-land-dark.webp)) center/cover;opacity:var(--card-poster-o,.9)}
-.contact .card>*{position:relative}
+.contact .card{position:relative;overflow:hidden;isolation:isolate;background:var(--night);color:var(--night-ink);padding:clamp(32px,6vw,88px)}
+.contact .card .film{position:absolute;inset:0;z-index:-1;width:100%;height:100%;max-width:none;object-fit:cover;filter:var(--card-filter,brightness(.3));opacity:var(--card-o,.9)}
+:root[data-contact=quiet] .contact .card .film{opacity:var(--card-quiet-o,.32)}
+:root[data-contact=plain] .contact .card .film{display:none}
+/* his idea: no picture of its own; the page's own cloth, turned dark only inside the card */
+:root[data-contact=window] .contact .card{clip-path:inset(0)}
+:root[data-contact=window] .contact .card .film{position:fixed;inset:-3%;width:106%;height:106%;transform:scale(calc(1 + var(--p,0) * .05))}
 .contact h2{font-size:clamp(36px,5vw,68px);max-width:14ch}
 .contact .card p{color:var(--night-muted);max-width:52ch}
 .contact .mail{font:400 clamp(26px,3.4vw,44px)/1.2 var(--display);color:var(--night-ink);overflow-wrap:anywhere}
 .contact .card :focus-visible{outline-color:var(--night-ink)}
 
-footer.site{background:var(--veil);padding-block:48px 32px}
-footer.site .big{font-size:clamp(72px,16vw,240px);line-height:.9;display:block;margin-bottom:32px}
-footer.site .row{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;font-size:15px;color:var(--muted)}
+/* footer: something quiet going on. Two versions to try (data-footer):
+   cloth (default): the veil lifts as you reach the end, the full cloth comes back and the big
+   wordmark plays its opening; horizon: the sky over the sea at Rabat, at Rabat's own hour. */
+footer.site{position:relative;min-height:min(78svh,760px);display:flex;flex-direction:column;justify-content:flex-end;padding-block:96px 0;overflow:hidden}
+footer.site .wrap{position:relative;z-index:1}
+footer.site .big{display:block;font-size:clamp(72px,16vw,240px);line-height:1;margin-bottom:28px;color:var(--ink)}
+footer.site .row{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;font-size:15px;color:var(--muted);padding-block:20px 28px}
+footer.site .row a{color:inherit}
+footer.site::after{content:"";position:absolute;inset:auto 0 0;height:180px;background:linear-gradient(to top,color-mix(in srgb,var(--ground) 88%,transparent),transparent);pointer-events:none}
+footer.site .scene{display:none}
+:root[data-footer=horizon] footer.site::after{display:none}
+:root[data-footer=horizon] footer.site .scene{display:block;position:absolute;inset:0;width:100%;height:100%}
+:root[data-footer=horizon] footer.site{--ink:var(--sky-ink,#000);--muted:var(--sky-muted,#3a3631);color:var(--ink)}
+:root[data-footer=horizon] footer.site .row{background:var(--sea);margin-inline:calc(var(--margin) * -1);padding-inline:var(--margin)}
+.scene .wave{transform-box:fill-box;fill:none;stroke:var(--wave);stroke-width:1.2;vector-effect:non-scaling-stroke;animation:drift var(--t,40s) steps(48,end) infinite}
+@keyframes drift{to{transform:translateX(-50%)}}
+.scene .sun-rays line{stroke:var(--sun);stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.scene .clock{font:400 15px/1 var(--body)}
 
 /* motion: low frame-rate reveals, played in steps */
 .will{opacity:.35;transform:translateY(22px)}
@@ -250,21 +274,26 @@ footer.site .row{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-
 
 /* cross-document fade between the homepage and this page */
 @view-transition{navigation:auto}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.6s;animation-timing-function:var(--step)}
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.42s}
+::view-transition-old(root),::view-transition-new(root){animation-timing-function:var(--step)}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .will{opacity:1;transform:none}
   .cover .centre{transform:none;opacity:1}
-  .cloth video{display:none}
+  .cloth video,.contact .card .film{display:none}
   .mark .ray{opacity:1;transform:rotate(var(--r))}
-  .mark .ray:nth-child(1){--r:0deg}.mark .ray:nth-child(2){--r:45deg}.mark .ray:nth-child(3){--r:90deg}.mark .ray:nth-child(4){--r:135deg}.mark .ray:nth-child(5){--r:180deg}
-  .mark .dot{opacity:1}
+  .mark .dot,.mark .word{opacity:1;transform:none}
 }
 :root.paused .cloth video{visibility:hidden}
+:root.paused .contact .card .film{opacity:var(--card-quiet-o,.32)}
 
-/* preview only: the body font picker (removed before going live) */
-.tryfont{position:fixed;inset-inline-start:16px;bottom:16px;z-index:30;background:var(--ground);color:var(--ink);border:1px solid var(--rule);font-size:14px;max-width:calc(100vw - 32px)}
+/* preview only: the versions panel (removed before going live) */
+.tryfont{position:fixed;inset-inline-end:16px;bottom:16px;z-index:30;background:var(--ground);color:var(--ink);border:1px solid var(--rule);font-size:14px;max-width:calc(100vw - 32px)}
 .tryfont summary{cursor:pointer;padding:10px 14px;font-weight:600}
 .tryfont fieldset{border:0;margin:0;padding:4px 14px 12px}
-.tryfont label{display:flex;gap:8px;align-items:center;padding:6px 0;cursor:pointer}
+.tryfont label{display:flex;gap:8px;align-items:center;padding:5px 0;cursor:pointer}
+.tryfont legend{font-weight:600;padding:10px 0 2px}
+.tryfont .scroll{max-height:min(70vh,560px);overflow:auto}
+footer.site .clock{display:none}
+:root[data-footer=horizon] footer.site .clock{display:inline}
