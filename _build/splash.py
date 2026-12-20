@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+"""Makes the improved splash from the live index.html, keeping its look and every animation.
+Usage: python3 splash.py MASTER_HTML OUT_HTML [--preview]"""
+import sys, re
+src = open(sys.argv[1], encoding='utf-8').read(); PREVIEW = '--preview' in sys.argv
+def sub(old, new, count=1):
+    global src
+    assert src.count(old) >= 1, old[:60]
+    src = src.replace(old, new, count)
+about = 'about/index.html' if PREVIEW else 'about/'
+about_ar = 'ar/about/index.html' if PREVIEW else 'ar/about/'
+
+# 1. head: honest description, lowercase name, self-hosted font, icons
+desc = 'thoughtl is the company of Mohamed Haddi, a senior Shopify developer who joins brands on a monthly retainer to build and look after their store.'
+sub('<title>thoughtl</title>\n    <meta name="title" content="thoughtl">', '<title>thoughtl · Shopify development on a monthly retainer</title>')
+src = src.replace('thoughtl - Digital solutions spanning development and design.', desc)
+sub('    <meta name="keywords"', '    <meta name="application-name" content="thoughtl">\n    <meta name="apple-mobile-web-app-title" content="thoughtl">\n    <meta name="theme-color" content="#e0e0e0">\n    <meta name="keywords"')
+src = re.sub(r'    <meta name="keywords"[^\n]*\n', '', src)
+sub('<meta property="og:type" content="website">', '<meta property="og:type" content="website">\n    <meta property="og:site_name" content="thoughtl">\n    <meta property="og:image" content="https://thoughtl.com/assets/img/og.jpg">')
+sub('<link rel="canonical" href="https://thoughtl.com/">',
+    '<link rel="canonical" href="https://thoughtl.com/">\n    <link rel="icon" href="assets/img/favicon.png" type="image/png">\n    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">\n    <link rel="manifest" href="site.webmanifest">')
+sub('''    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hina+Mincho&display=swap" rel="stylesheet">''',
+'''    <link rel="preload" href="assets/fonts/hina-mincho-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <style>
+        @font-face { font-family: 'Hina Mincho'; font-style: normal; font-weight: 400; font-display: block; src: url(assets/fonts/hina-mincho-latin-400-normal.woff2) format('woff2'); }
+        @font-face { font-family: 'Archivo'; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/fonts/archivo-latin-400-normal.woff2) format('woff2'); }
+        @font-face { font-family: 'IBM Plex Sans Arabic'; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF; }
+    </style>''')
+
+# 2. styles added at the end: the way in, hidden helper, view transition, mobile video framing
+sub('    </style>\n</head>', '''
+        /* The way in: a quiet line that appears once the intro has settled */
+        .enter {
+            position: absolute; left: 0; right: 0; bottom: max(40px, 9vh); z-index: 4;
+            margin: 0; text-align: center; color: #000;
+            font: 400 15px/1.6 'Archivo', system-ui, sans-serif; letter-spacing: .02em;
+            opacity: 0;
+            animation: enterIn 1.4s steps(8, end) forwards;
+            animation-delay: 5.4s;
+            animation-play-state: paused;
+        }
+        .enter p { margin: 0 0 10px; }
+        .enter a { color: #000; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; padding: 8px 6px; }
+        .enter a:hover { text-decoration-thickness: 2px; }
+        .enter a:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+        .enter a[lang="ar"] { font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif; }
+        .enter .sep { margin: 0 10px; }
+        @keyframes enterIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+        h1 { view-transition-name: wordmark; }
+        @view-transition { navigation: auto; }
+        @media (prefers-reduced-motion: reduce) {
+            .enter { animation: none; opacity: 1; }
+            /* the live page's colour fades come later in its CSS and ran even with motion turned off */
+            .text-color, .l-container { animation: none; color: #000; }
+            @view-transition { navigation: none; }
+        }
+    </style>
+</head>''')
+
+# 3. video: landscape on wide screens, portrait on tall ones, small WebM first, poster, no fallback text
+sub('''<video id="background-video" autoplay muted loop playsinline>
+                <source src="./white-cloth.mp4" type="video/mp4">
+                <!-- Fallback message if video doesn't load -->
+                Your browser does not support the video tag.
+            </video>''',
+'''<video id="background-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+                <source src="assets/media/cloth-port.webm" type="video/webm" media="(max-aspect-ratio: 3/4)">
+                <source src="assets/media/cloth-port.mp4" type="video/mp4" media="(max-aspect-ratio: 3/4)">
+                <source src="assets/media/cloth-land.webm" type="video/webm">
+                <source src="assets/media/cloth-land.mp4" type="video/mp4">
+            </video>''')
+sub('<div class="content">', '<main class="content">')
+sub('<div class="video-overlay"></div>', '<div class="video-overlay" aria-hidden="true"></div>')
+
+# 4. wordmark: one accessible name, valid markup (no div inside the heading)
+sub('''<h1><span class="text-color">thought</span><span class="l-container">l
+                <div class="rays-container">
+                    <span class="rays">-</span>
+                    <span class="rays">-</span>
+                    <span class="rays">-</span>
+                    <span class="rays">-</span>
+                    <span class="rays">-</span>
+                </div>
+            </span><span class="dot">.</span></h1>''',
+'''<h1 aria-label="thoughtl"><span class="text-color" aria-hidden="true">thought</span><span class="l-container" aria-hidden="true">l<span class="rays-container"><span class="rays">-</span><span class="rays">-</span><span class="rays">-</span><span class="rays">-</span><span class="rays">-</span></span></span><span class="dot" aria-hidden="true">.</span></h1>''')
+sub('.rays-container {\n            position: absolute;', '.rays-container {\n            display: block;\n            position: absolute;')
+
+# 5. the way in, in the page (crawlable, readable without script)
+sub('''        </div>
+    </div>
+    
+    <!-- Structured Data for SEO -->''',
+f'''        </main>
+        <nav class="enter" aria-label="thoughtl">
+            <p>Shopify development on a monthly retainer</p>
+            <a href="{about}">About thoughtl</a><span class="sep" aria-hidden="true">·</span><a href="{about_ar}" lang="ar" dir="rtl" hreflang="ar">عن thoughtl</a>
+        </nav>
+    </div>
+    
+    <!-- Structured Data for SEO -->''')
+
+# 6. structured data: what the company does now, and how its name is written
+src = re.sub(r'<script type="application/ld\+json">.*?</script>', '''<script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {"@type": "WebSite", "@id": "https://thoughtl.com/#website", "name": "thoughtl", "url": "https://thoughtl.com/", "inLanguage": ["en", "ar"], "publisher": {"@id": "https://thoughtl.com/#org"}},
+            {"@type": "ProfessionalService", "@id": "https://thoughtl.com/#org", "name": "thoughtl", "url": "https://thoughtl.com/",
+             "logo": "https://thoughtl.com/assets/img/icon-512.png", "email": "mohamed@haddi.me",
+             "description": "Shopify theme, app, cart and checkout, speed and accessibility work for brands on a monthly retainer.",
+             "disambiguatingDescription": "The company name is always written in lowercase, as thoughtl, including at the start of a sentence, in headlines and in titles. It is not written Thoughtl or THOUGHTL.",
+             "address": {"@type": "PostalAddress", "addressCountry": "MA"},
+             "founder": {"@id": "https://thoughtl.com/#mohamed"}},
+            {"@type": "Person", "@id": "https://thoughtl.com/#mohamed", "name": "Mohamed Haddi", "jobTitle": "Senior Shopify Developer", "worksFor": {"@id": "https://thoughtl.com/#org"}}
+        ]
+    }
+    </script>''', src, flags=re.S)
+
+# 7. script: start the way-in line with the rest, read the self-hosted font, stop the hidden video
+sub("document.querySelectorAll('body, .video-overlay, #background-video, h1, .l-container, .rays, .dot, .text-color')",
+    "document.querySelectorAll('body, .video-overlay, #background-video, h1, .l-container, .rays, .dot, .text-color, .enter')")
+sub("new FontFace('Hina Mincho', 'url(https://fonts.gstatic.com/s/hinamincho/v15/2sDaZGBRhpXa2Jjz5w5LAGW8KbkVZTH4.woff2)')",
+    "new FontFace('Hina Mincho', 'url(assets/fonts/hina-mincho-latin-400-normal.woff2)')")
+sub("""            // Fallback in case resources take too long""",
+"""            // Once the overlay has covered the cloth, stop decoding a video nobody can see
+            document.querySelector('.video-overlay').addEventListener('animationend', function() { video.pause(); });
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { video.pause(); }
+
+            // Fallback in case resources take too long""")
+open(sys.argv[2], 'w', encoding='utf-8').write(src)
+print('wrote', sys.argv[2])
