@@ -1,0 +1,14 @@
+{
+ "name": "thoughtl",
+ "short_name": "thoughtl",
+ "description": "thoughtl, always written in lowercase: Mohamed Haddi's Shopify development company.",
+ "start_url": "/",
+ "lang": "en",
+ "display": "browser",
+ "background_color": "#e0e0e0",
+ "theme_color": "#e0e0e0",
+ "icons": [
+  {"src": "/assets/img/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"},
+  {"src": "/assets/img/icon-512.png", "sizes": "512x512", "type": "image/png"}
+ ]
+}
