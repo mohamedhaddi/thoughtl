@@ -161,11 +161,14 @@ h3{font:600 18px/1.35 var(--body);margin:0 0 10px}
 p{margin:0 0 16px;max-width:68ch}
 
 /* biography: photo stretched from four columns to five */
-.bio .photo{grid-column:1/span 5}
-.bio .photo img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:var(--radius)}
+.bio .wrap.grid{align-items:stretch}
+/* the photo takes the height of the text beside it, cropped around the face */
+.bio .photo{grid-column:1/span 5;position:relative;min-height:300px}
+.bio .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;border-radius:var(--radius)}
 .bio .text{grid-column:7/span 6;align-self:center}
+.bio .text>:first-child{margin-top:0}.bio .text>:last-child{margin-bottom:0}
 .bio .text p.big{font-size:clamp(21px,2vw,27px);line-height:1.4;max-width:34ch}
-@media (max-width:904px){.bio .photo{grid-column:1/span 4}}
+@media (max-width:904px){.bio .photo{grid-column:1/span 4;position:static;min-height:0}.bio .photo img{position:static;height:auto;aspect-ratio:1}}
 @media (max-width:599px){.bio .photo{grid-column:1/span 3}}
 @media (max-width:904px){.bio .text{grid-column:1/-1;margin-top:32px}}
 

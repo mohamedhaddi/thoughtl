@@ -355,7 +355,7 @@ def page(d):
         <img src="{P}assets/img/mohamed-640.webp" srcset="{P}assets/img/mohamed-640.webp 640w, {P}assets/img/mohamed-960.webp 960w" sizes="(max-width: 599px) 70vw, (max-width: 904px) 45vw, 36vw" width="960" height="960" alt="{d['photo_alt']}" loading="lazy" decoding="async">
       </div>
       <div class="text" data-reveal>
-        <h2 class="label" id="me-h">{d['bio_label']}</h2>
+        <h2 id="me-h">{d['bio_label']}</h2>
         <p class="big">{d['bio'][0]}</p>
         <p>{d['bio'][1]}</p>
         <p>{d['bio'][2]}</p>
