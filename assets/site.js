@@ -91,6 +91,10 @@
   const head = document.querySelector('.brand .mark');
   const hero = document.querySelector('.cover .mark');
   const foot = document.querySelector('footer.site .mark');
+  // the homepage has just played the same opening on the same logo in the same spot, so coming from it the logo stays as it is
+  const homeLink = document.querySelector('a.brand')?.href;
+  const fromHome = !!homeLink && !!document.referrer && [homeLink, new URL('index.html', homeLink).href].includes(document.referrer.split(/[?#]/)[0]);
+  if (fromHome) session.set('tl-mark', '1');
   if (!reduce && !session.get('tl-mark')) {
     hero?.classList.add('play', 'glow');
     head?.classList.add('play');
