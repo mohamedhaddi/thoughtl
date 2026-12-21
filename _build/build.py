@@ -267,7 +267,7 @@ def page(d):
     PREVIEW_HEAD = ";for(const k of ['header','contact','footer']){var v=localStorage.getItem('v-'+k);if(v&&!['cloth','horizon','auto','hide','solid','glass'].includes(v))document.documentElement.dataset[k]=v}" if PREVIEW else ''
     P = d['depth']; ar = d['lang'] == 'ar'
     nav = ''.join(f'<li><a href="{h}">{t}</a></li>' for h, t in d['nav'])
-    facts = ''.join(f'<li data-reveal><b dir="ltr">{b}</b><span>{s}</span></li>' for b, s in d['facts'])
+    facts = ''.join(f'<li data-reveal><b><bdi dir="auto">{b}</bdi></b><span>{s}</span></li>' for b, s in d['facts'])   # the block follows the page direction; a figure with Arabic in it (ث) reads right to left, a bare figure stays as written
     services = ''.join(f'<div class="col" data-reveal><h3>{h}</h3><ul>' + ''.join(f'<li>{i}</li>' for i in items) + '</ul></div>' for h, items in d['services'])
     work = ''.join(f'<details data-reveal><summary><span class="kind">{k}</span><span class="title">{t}</span><span class="res">{r}</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><p>{b}</p></div></details>' for k, t, r, b in d['work'])
     quotes = ''.join(f'<blockquote lang="en" dir="ltr" data-reveal><p>{q}</p><footer{" lang=ar dir=rtl" if ar else ""}>{s}</footer></blockquote>' for q, s in d['quotes'])
