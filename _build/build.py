@@ -239,6 +239,7 @@ EN.update(
   footer_co="thoughtl SARL AU, Morocco. This site sets no cookies and doesn't track visitors.", footer_priv=None,
   footer_on='On this page', footer_site='Site', footer_contact='Contact',
   skip='Skip to main content', email_btn='Email me',
+  theme='Switch to light theme', pause='Pause background animation',
   nav=[('#me','About'),('#work','Work'),('#working-together','Working together'),('#accessibility','Accessibility')])
 
 ICON_THEME = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg>'
