@@ -204,7 +204,7 @@ EN.update(
          "Bundles appeared as a single closed line in the cart, and duplicate bundles confused warehouse staff. I built expandable bundle lines in both the cart drawer and cart page so shoppers see every jar, and labeled each bundle's jars for packing after the bundle app's own team said it couldn't be done."),
         ('Bathroom fixtures store','Speed fixes without removing existing apps','LCP 1.76 s, rated Good',
          "An SEO agency had flagged the store as slow. I scoped each app's scripts to load only on the pages that use them, removed duplicate tracking tags, preloaded the main image, and reserved space in the product gallery so the layout stops shifting. Layout shift dropped 25% in real visitor data.")],
-  note="Store names stay off this page to protect clients' privacy. I share the full portfolio, with store names and screenshots, on request. <a href=\"mailto:mohamed@haddi.me?subject=Portfolio%20request\">Request the full portfolio</a>",
+  note="Store names stay off this page to protect clients' privacy. I share the full portfolio, with store names and screenshots, on request. <a href=\"mailto:mohamed@haddi.me\">Request the full portfolio</a>",
   quotes=[('"It works flawlessly."','Appliance retailer, on a free-gift discount Function'),
           ('"Thank you so much for your persistence to find a solution!"','Spice brand, on the bundle cart')],
   a11y_h='Accessibility',
