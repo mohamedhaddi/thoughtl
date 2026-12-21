@@ -120,8 +120,9 @@ nav.sections a:focus-visible{outline-offset:-2px}
    It plays the homepage's opening once a visit: rays fan out from the left, the dot drops.
    The cover keeps the homepage's amber light; the header and footer play it in plain ink. */
 .mark{display:inline-block;height:1.453em;width:3.3735em;vertical-align:-.24em;overflow:visible;fill:currentColor;direction:ltr}
-.mark .core{fill:none;stroke:currentColor;stroke-width:49;stroke-linecap:round}
-.mark .halo{fill:none;stroke:#ffb700;stroke-width:120;stroke-linecap:round;opacity:0;filter:url(#tl-blur)}
+/* the rays are the font's own hyphen, filled like the letters (as the homepage sets them) */
+.mark .core{fill:currentColor}
+.mark .halo{fill:#ffb700;stroke:#ffb700;stroke-width:70;stroke-linejoin:round;opacity:0;filter:url(#tl-blur)}
 .mark .ray,.mark .dot{transform-box:view-box;transform-origin:0 0}
 .mark .ray{transform:rotate(var(--r))}
 .mark.play .word{animation:markIn 1.2s ease-out both;animation-delay:calc(var(--d,0s) + .1s)}

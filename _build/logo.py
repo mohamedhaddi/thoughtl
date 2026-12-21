@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Builds the thoughtl wordmark as SVG from Hina Mincho's own outlines, with the rays placed
-the way his logo files have them (measured from thoughtl-mark-800 and the invoice wordmark):
-five round-capped strokes on a circle centred on the top of the l, 45 degrees apart.
+the way the homepage and his logo files have them: five of the font's own hyphens, turned 0 to 180 degrees in
+45-degree steps about one point above the l. The homepage sets them as text ("-" in Hina Mincho at the wordmark's size,
+rotated about 160% 75% of its box); the point and the hyphen's place were measured there (Dec 21) and are copied here.
 Units are font units (1000 per em), baseline at y=0, y grows downwards."""
 from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
@@ -32,8 +33,13 @@ def glyphs(text, x0=0, start=0):
 thought, x_l = glyphs('thought')
 ell, x_dot = glyphs('l', x_l, 7)
 dot, x_end = glyphs('.', x_dot, 8)
-# rays, measured from his logo files (see docstring): centre 105 units into the l, 674 above the baseline
+# the frame keeps the size it had when the rays were drawn as strokes (centre 105 units into the l, 674 above the
+# baseline, radius 490, stroke 49), so the logo's box, and every place that positions it, stays as it was
 CX, CY, R1, R2, SW = x_l + 105, -674, 287, 490, 49
+# the rays: the hyphen glyph, its pen 534.69 units left of and 187.5 units below the point it turns about, which is
+# 100.51 units right of the l's pen and 662.5 units above the baseline (homepage at 80px: 8.04px and 53px)
+OX, OY, HX, HY = x_l + 100.51, -662.5, -534.69, 187.5
+_hp = SVGPathPen(gs); gs[cmap[ord('-')]].draw(TransformPen(_hp, (1, 0, 0, -1, HX, HY))); HYPHEN = _hp.getCommands()
 # the period's outline box, for the falling dot
 pb = [int(v) for v in (40, 0, 125, 85)]
 DOTX, DOTY = x_dot + (pb[0] + pb[2]) / 2, 0
@@ -43,12 +49,12 @@ VB = f'{LEFT} {TOP:.0f} {RIGHT - LEFT:.0f} {BOTTOM - TOP:.0f}'
 def svg(cls='mark', label='thoughtl', halo=False):
     rays = []
     for i, a in enumerate((0, 45, 90, 135, 180)):
-        h = f'<line class="halo" x1="{-R1}" y1="0" x2="{-R2}" y2="0"/>' if halo else ''
-        rays.append(f'<g class="ray" style="--r:{a}deg;--i:{i}">{h}<line class="core" x1="{-R1}" y1="0" x2="{-R2}" y2="0"/></g>')
+        h = f'<path class="halo" d="{HYPHEN}"/>' if halo else ''
+        rays.append(f'<g class="ray" style="--r:{a}deg;--i:{i}">{h}<path class="core" d="{HYPHEN}"/></g>')
     aria = f'role="img" aria-label="{label}"' if label else 'aria-hidden="true"'
     return (f'<svg class="{cls}" viewBox="{VB}" {aria} focusable="false" overflow="visible">'
             f'<path class="word" d="{thought} {ell}"/>'
-            f'<svg x="{CX:.1f}" y="{CY}" overflow="visible" class="rays">{"".join(rays)}</svg>'
+            f'<svg x="{OX:.1f}" y="{OY}" overflow="visible" class="rays">{"".join(rays)}</svg>'
             f'<svg x="{DOTX:.1f}" y="{DOTY}" overflow="visible"><g class="dot"><path transform="translate({-DOTX:.1f},0)" d="{dot}"/></g></svg>'
             f'</svg>')
 

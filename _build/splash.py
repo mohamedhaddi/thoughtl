@@ -13,6 +13,12 @@ about_ar = 'ar/about/index.html' if PREVIEW else 'ar/about/'
 
 sub('<head>', '<head>\n    <script>' + INSIDE_JS + '</script>')
 
+# the rays sit where they do at full size, in proportion (.325em in from the right), so the logo on a phone is the
+# same drawing as everywhere else on the site (the live page had 20px here, a pixel short of .325em at 4rem)
+sub("""                right: 20px;
+                top: -16px;""", """                right: 20.8px;
+                top: -16px;""")
+
 # 1. head: honest description, lowercase name, self-hosted font, icons
 desc = 'thoughtl is the one-person Shopify development company of Mohamed Haddi. Themes, apps, cart and checkout, speed, and accessibility for Shopify brands.'   # Neon, site strings round (Dec 21)
 social = "thoughtl is Mohamed Haddi's one-person Shopify development company, working with brands on their stores."   # Neon
