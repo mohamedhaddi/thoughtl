@@ -294,6 +294,8 @@ footer.site[data-scene=tide] .scene-stage{-webkit-mask:linear-gradient(transpare
    wordmark and line lift away; the header comes down, the cover's logo settles in and the
    headline rises, each on an eased curve. Nothing morphs from small to big. */
 @view-transition{navigation:auto}
+/* a pull down at the top goes to the homepage, so the browser's own pull-to-refresh stays out of its way */
+html{overscroll-behavior-y:none}
 .top{view-transition-name:tl-header}
 .cover .centre .mark{view-transition-name:tl-hero}
 .cover .foot{view-transition-name:tl-foot}

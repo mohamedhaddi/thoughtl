@@ -184,4 +184,27 @@
       anim.onfinish = () => { if (!opening) { d.open = false; d.classList.remove('closing'); } body.style.overflow = ''; anim = null; };
     });
   }
+
+  // the homepage is the first screen of the same page: pulling up again at the very top goes back to it.
+  // The page has to have rested at the top for a moment, so the momentum of a scroll up from below never
+  // carries the visitor out by accident.
+  {
+    const home = document.querySelector('a.brand')?.href;
+    let restedAt = scrollY === 0 ? performance.now() : 0, pull = 0, gone = false, touchY = null;
+    const rested = () => scrollY <= 0 && restedAt && performance.now() - restedAt > 450;
+    const goHome = () => { if (home && !gone) { gone = true; location.href = home; } };
+    addEventListener('scroll', () => { restedAt = scrollY <= 0 ? performance.now() : 0; pull = 0; }, { passive: true });
+    addEventListener('wheel', e => {
+      if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      if (e.deltaY >= 0 || !rested()) { pull = 0; return; }
+      pull += -e.deltaY * (e.deltaMode === 1 ? 33 : 1);
+      if (pull > 90) goHome();
+    }, { passive: true });
+    addEventListener('touchstart', e => { touchY = rested() && e.touches.length === 1 ? e.touches[0].clientY : null; }, { passive: true });
+    addEventListener('touchmove', e => { if (touchY !== null && e.touches[0].clientY - touchY > 110) { touchY = null; goHome(); } }, { passive: true });
+    addEventListener('keydown', e => {
+      if ((e.key === 'ArrowUp' || e.key === 'PageUp') && !e.altKey && !e.metaKey && !e.ctrlKey && rested()
+          && !e.target.closest?.('input, textarea, select, [contenteditable]')) goHome();
+    });
+  }
 }

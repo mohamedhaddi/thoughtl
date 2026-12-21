@@ -143,5 +143,37 @@ sub("""            // Fallback in case resources take too long""",
             if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { video.pause(); }
 
             // Fallback in case resources take too long""")
+# 8. one page: scrolling down opens About; coming back up from About, the homepage is already settled
+sub("""            const animatedElements""", """            // back from About: the intro has played this visit, so the page arrives as it ends, the logo where it was
+            var fromAbout = false;
+            try { var ref = new URL(document.referrer); fromAbout = ref.origin === location.origin && /\\/about\\/(index\\.html)?$/.test(ref.pathname); } catch (e) {}
+            const animatedElements""")
+sub("""            // Check if video is already loaded""", """            if (fromAbout) {
+                startAnimations();
+                document.getAnimations().forEach(function (a) { try { a.finish(); } catch (e) {} });
+                video.pause();
+            }
+            // the About page is the rest of this page: scrolling or swiping down, or the arrow keys, go there
+            var gone = false, push = 0, touchY = null;
+            function goAbout() { if (!gone) { gone = true; location.href = document.querySelector('.enter a').href; } }
+            addEventListener('wheel', function (e) {
+                if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+                if (e.deltaY <= 0) { push = 0; return; }
+                push += e.deltaY * (e.deltaMode === 1 ? 33 : 1);
+                if (push > 40) goAbout();
+            }, { passive: true });
+            addEventListener('touchstart', function (e) { touchY = e.touches.length === 1 ? e.touches[0].clientY : null; }, { passive: true });
+            addEventListener('touchmove', function (e) { if (touchY !== null && touchY - e.touches[0].clientY > 50) { touchY = null; goAbout(); } }, { passive: true });
+            addEventListener('keydown', function (e) {
+                if (['ArrowDown', 'PageDown', ' ', 'End'].indexOf(e.key) > -1 && !e.altKey && !e.metaKey && !e.ctrlKey && !(e.target.closest && e.target.closest('a'))) { e.preventDefault(); goAbout(); }
+            });
+
+            // Check if video is already loaded""")
+sub("""        @view-transition { navigation: auto; }""", """        @view-transition { navigation: auto; }
+        /* back from About the wordmark is already in these pixels: swap it on the spot */
+        ::view-transition-old(tl-hero) { animation: none; opacity: 0; }
+        ::view-transition-group(splash-mark), ::view-transition-new(splash-mark) { animation: none; }
+        ::view-transition-old(tl-header), ::view-transition-old(tl-foot) { animation-duration: .35s; }""")
+
 open(sys.argv[2], 'w', encoding='utf-8').write(src)
 print('wrote', sys.argv[2])
