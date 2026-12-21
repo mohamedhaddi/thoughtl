@@ -267,7 +267,7 @@ p{margin:0 0 16px;max-width:68ch}
    over a wordmark pressed into the sand. */
 footer.site{position:relative;min-height:min(86svh,820px);display:flex;flex-direction:column;overflow:hidden;color:var(--ink)}
 footer.site .wrap{position:relative;z-index:1;padding-block:72px 0;width:100%}
-footer.site .cols{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(2,minmax(0,1fr));gap:40px 48px;padding-bottom:28px;border-bottom:1px solid var(--rule)}
+footer.site .cols{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:40px 48px;padding-bottom:28px;border-bottom:1px solid var(--rule)}
 footer.site .brandcol p{margin:14px 0 0;color:var(--muted);font-size:15px;max-width:32ch}
 footer.site .foot-mark{display:inline-block;font-size:44px;line-height:1;color:var(--ink)}
 footer.site .label{margin:0 0 12px}

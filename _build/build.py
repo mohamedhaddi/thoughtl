@@ -188,7 +188,7 @@ EN.update(
   services_h='Services',
   services=[('Theme work',['New sections and templates your team edits in the theme editor','Full custom theme redesigns','Fixes and updates to an existing theme']),
             ('Cart and checkout',['Bundles, delivery dates, and gift options in the cart','Checkout UI extensions','Order details that come through across every payment method']),
-            ('Apps and Functions',["Custom apps for features Shopify doesn't cover out of the box",'Shopify Functions for custom discounts','Metafields and metaobjects structured for your team to manage']),
+            ('Apps and Functions',["Custom apps for features Shopify doesn't cover out of the box",'Shopify Functions for discounts, several built in Rust and JavaScript','Metafields and metaobjects structured for your team to manage']),
             ('Speed, accessibility, and AI',['Loading each app only on the pages that use it','WCAG 2.2 AA accessibility audits and theme code fixes',"AI features that answer from your store's own product data"])],
   work_h='Selected work',
   work_intro='Work built for US brands as a senior developer with a US Shopify agency.',
@@ -200,7 +200,7 @@ EN.update(
          "The old builder required shoppers to pick every option before seeing results, and some combinations led nowhere. Now a few questions return a matching range, hood, fridge, and dishwasher that fit together in width and finish. A Shopify Function applies the tiered package discount, and the brand's team edits questions and rules directly in Shopify."),
         ('Appliance retailer','Metaobject finish picker across 25,000 products','New theme shipped',
          "Each color and finish was a separate product linked by tags that often led to dead ends, stalling the move to a new theme. I built an app that stores each group in a metaobject, paired with a single picker that switches products without a full page reload. The team now manages groups instead of tags."),
-        ('Spice brand','Expandable cart bundles labeled for warehouse packing','152 recipes linked to their spices',
+        ('Spice brand','Expandable cart bundles labeled for warehouse packing','Packing labels on bundle orders since 2025',
          "Bundles appeared as a single closed line in the cart, and duplicate bundles confused warehouse staff. I built expandable bundle lines in both the cart drawer and cart page so shoppers see every jar, and labeled each bundle's jars for packing after the bundle app's own team said it couldn't be done."),
         ('Bathroom fixtures store','Speed fixes without removing existing apps','LCP 1.76 s, rated Good',
          "An SEO agency had flagged the store as slow. I scoped each app's scripts to load only on the pages that use them, removed duplicate tracking tags, preloaded the main image, and reserved space in the product gallery so the layout stops shifting. Layout shift dropped 25% in real visitor data.")],
@@ -216,7 +216,7 @@ EN.update(
             'Color contrast checked against real rendered colors, including text placed over images and video.',
             'Every finding documented with location, impact, and fix, then resolved in code and re-tested.'],
   faq_h='How a retainer works',
-  faq_intro='How the retainer is structured, how changes go live, and how we start.',
+  faq_intro='What working together on a monthly retainer looks like.',
   faq=[('What does a retainer look like?', 'We agree on a set number of hours or days each month, and you work with me every time.',
         ['<strong>Part-time:</strong> A set number of hours (for example, two to three days a week) for stores with a steady backlog and someone in-house setting priorities.',
          '<strong>Full-time:</strong> My full working week as your Shopify developer, in your Slack, project board, and stand-ups, on a monthly or day rate.']),
@@ -237,7 +237,9 @@ EN.update(
   contact_h="Let's look at your store",
   contact_p="Send me your store's address and what's on your list. I'll reply with a few times for a call.",
   footer_co="thoughtl SARL AU, Morocco. This site sets no cookies and doesn't track visitors.", footer_priv=None,
-  footer_on=None, footer_contact=None)
+  footer_on='On this page', footer_site='Site', footer_contact='Contact',
+  skip='Skip to main content', email_btn='Email me',
+  nav=[('#me','About'),('#work','Work'),('#retainer','Retainer'),('#accessibility','Accessibility')])
 
 ICON_THEME = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg>'
 ICON_PAUSE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 7v10M15 7v10"/></svg>'
@@ -329,7 +331,7 @@ def page(d):
 <header class="top">
   <div class="wrap">
     <a class="brand" href="{link(d,'home')}" aria-label="{d['home']}">{logo.svg(label=None).replace('<svg class="mark"', '<svg class="mark" style="--d:.6s"')}</a>
-    <nav class="sections" aria-label="{'أقسام الصفحة' if ar else 'On this page'}"><ul style="display:contents;list-style:none;margin:0;padding:0">{nav}</ul></nav>
+    <nav class="sections" aria-label="{'أقسام الصفحة' if ar else d['footer_on']}"><ul style="display:contents;list-style:none;margin:0;padding:0">{nav}</ul></nav>
     <div class="tools">
       <a class="lang" href="{link(d, other_lang)}" lang="{other_lang}" hreflang="{other_lang}">{other_label}</a>
       <button class="icon" id="pause" type="button" aria-pressed="false" aria-label="{d['pause']}" title="{d['pause']}">{ICON_PAUSE}</button>
@@ -437,7 +439,8 @@ def page(d):
         <p>{d['footer_co']}</p>
       </div>
       <div>{f'<p class="label">{d["footer_on"]}</p>' if d['footer_on'] else ''}<ul>{nav}</ul></div>
-      <div>{f'<p class="label">{d["footer_contact"]}</p>' if d['footer_contact'] else ''}<ul><li><a href="mailto:mohamed@haddi.me" dir="ltr">mohamed@haddi.me</a></li><li><a href="{link(d,'home')}">{d['footer_home']}</a></li><li><a href="{link(d, other_lang)}" lang="{other_lang}" hreflang="{other_lang}">{other_label}</a></li></ul></div>
+      <div>{f'<p class="label">{d["footer_site"]}</p>' if d.get('footer_site') else ''}<ul><li><a href="{link(d,'home')}">{d['footer_home']}</a></li><li><a href="{link(d, other_lang)}" lang="{other_lang}" hreflang="{other_lang}">{other_label}</a></li></ul></div>
+      <div>{f'<p class="label">{d["footer_contact"]}</p>' if d['footer_contact'] else ''}<ul><li><a href="mailto:mohamed@haddi.me" dir="ltr">mohamed@haddi.me</a></li></ul></div>
     </div>
     {f'<p class="fine">{d["footer_priv"]}</p>' if d['footer_priv'] else ''}
   </div>
