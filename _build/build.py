@@ -371,9 +371,11 @@ def page(d):
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="tl-blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="28"/></filter></svg>
 <div class="cloth" aria-hidden="true">
   <video muted playsinline loop autoplay preload="metadata" poster="{P}assets/media/poster-land.webp">
-    <source src="{P}assets/media/cloth-port.webm" type="video/webm" media="(max-aspect-ratio: 3/4)">
+    <source src="{P}assets/media/cloth-port-av1.mp4" type="video/mp4; codecs=av01.0.12M.10" media="(max-aspect-ratio: 3/4)">
+    <source src="{P}assets/media/cloth-port.webm" type="video/webm; codecs=vp9" media="(max-aspect-ratio: 3/4)">
     <source src="{P}assets/media/cloth-port.mp4" type="video/mp4" media="(max-aspect-ratio: 3/4)">
-    <source src="{P}assets/media/cloth-land.webm" type="video/webm">
+    <source src="{P}assets/media/cloth-land-av1.mp4" type="video/mp4; codecs=av01.0.12M.10">
+    <source src="{P}assets/media/cloth-land.webm" type="video/webm; codecs=vp9">
     <source src="{P}assets/media/cloth-land.mp4" type="video/mp4">
   </video>
 </div>
