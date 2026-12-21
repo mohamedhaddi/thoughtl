@@ -49,8 +49,9 @@ sub('    </style>\n</head>', '''
         .enter a[lang="ar"] { font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif; }
         .enter .sep { margin: 0 10px; }
         @keyframes enterIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-        h1 { view-transition-name: wordmark; }
-        ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: .42s; }
+        /* named so the About page can lift them away as it arrives (its own styles run the transition) */
+        h1 { view-transition-name: splash-mark; }
+        .enter { view-transition-name: splash-enter; }
         @view-transition { navigation: auto; }
         @media (prefers-reduced-motion: reduce) {
             .enter { animation: none; opacity: 1; }

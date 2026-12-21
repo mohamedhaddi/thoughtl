@@ -83,7 +83,7 @@ EN = dict(
         "I work in English and Arabic. My working day overlaps fully with the UK and Europe, with the Gulf's afternoon and with the US East Coast's morning.", None)],
   contact_h='Tell me about your store',
   contact_p="Send me your store's address and what's on your list, and I'll reply with a time for a call.",
-  footer_co='thoughtl SARL AU, Morocco', footer_priv="This site sets no cookies and doesn't track you.", footer_home='Home',
+  footer_co='thoughtl SARL AU, Morocco', footer_priv="This site sets no cookies and doesn't track you.", footer_home='Home', footer_on='On this page', footer_contact='Get in touch',
   disamb='The company name is always written in lowercase, as thoughtl, including at the start of a sentence, in headlines and in titles. It is not written Thoughtl or THOUGHTL.',
   orgdesc='Shopify theme, app, cart and checkout, speed and accessibility work for brands on a monthly retainer.',
   author='Mohamed Haddi')
@@ -161,10 +161,11 @@ AR.update(
         'أعمل بالعربية والإنجليزية. ويتقاطع يوم عملي بالكامل مع ساعات المملكة المتحدة وأوروبا، ومع فترة ما بعد الظهر في الخليج، ومع صباح الساحل الشرقي الأمريكي.', None)],
   contact_h='حدّثني عن متجرك',
   contact_p='أرسل لي عنوان متجرك وما على قائمتك، وسأردّ عليك بموعد لمكالمة.',
-  footer_co='<span lang="en">thoughtl</span> ش.ذ.م.م بشريك وحيد، المغرب', footer_priv='هذا الموقع لا يستعمل ملفات تعريف الارتباط ولا يتتبّعك.', footer_home='الرئيسية',
+  footer_co='<span lang="en">thoughtl</span> ش.ذ.م.م بشريك وحيد، المغرب', footer_priv='هذا الموقع لا يستعمل ملفات تعريف الارتباط ولا يتتبّعك.', footer_home='الرئيسية', footer_on=None, footer_contact=None,
   disamb='يُكتب اسم الشركة دائمًا بحروف لاتينية صغيرة هكذا: thoughtl، حتى في بداية الجملة وفي العناوين، ولا يُكتب Thoughtl أو THOUGHTL.',
   orgdesc='شركة محمد حدّي لتطوير متاجر Shopify: القوالب والتطبيقات والسلة وصفحة الدفع والسرعة وإمكانية الوصول، بعقد شهري.',
   author='محمد حدّي')
+
 
 ICON_THEME = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg>'
 ICON_PAUSE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 7v10M15 7v10"/></svg>'
@@ -189,7 +190,7 @@ def ld(d):
     return json.dumps(g, ensure_ascii=False, indent=1)
 
 def page(d):
-    PREVIEW_HEAD = ";for(const k of ['header','contact','footer','sky']){var v=localStorage.getItem('v-'+k);if(v&&v!=='auto')document.documentElement.dataset[k]=v}" if PREVIEW else ''
+    PREVIEW_HEAD = ";for(const k of ['header','contact','footer']){var v=localStorage.getItem('v-'+k);if(v&&!['cloth','horizon','auto','hide','solid','glass'].includes(v))document.documentElement.dataset[k]=v}" if PREVIEW else ''
     P = d['depth']; ar = d['lang'] == 'ar'
     nav = ''.join(f'<li><a href="{h}">{t}</a></li>' for h, t in d['nav'])
     facts = ''.join(f'<li data-reveal><b dir="ltr">{b}</b><span>{s}</span></li>' for b, s in d['facts'])
@@ -201,7 +202,7 @@ def page(d):
     for item in d['faq']:
         q, text, lst = item[0], item[1], item[2]
         tag = item[3] if len(item) > 3 else 'ul'
-        ans = f'<p>{text}</p>' if text else f'<{tag}>' + ''.join(f'<li>{x}</li>' for x in lst) + f'</{tag}>'
+        ans = (f'<p>{text}</p>' if text else '') + (f'<{tag}>' + ''.join(f'<li>{x}</li>' for x in lst) + f'</{tag}>' if lst else '')
         faq += f'<details><summary>{q}<span class="plus" aria-hidden="true"></span></summary><div class="ans">{ans}</div></details>'
     other_label, other_lang = d['other']
     return f'''<!DOCTYPE html>
@@ -280,7 +281,7 @@ def page(d):
         <img src="{P}assets/img/mohamed-640.webp" srcset="{P}assets/img/mohamed-640.webp 640w, {P}assets/img/mohamed-960.webp 960w" sizes="(max-width: 599px) 70vw, (max-width: 904px) 45vw, 36vw" width="960" height="960" alt="{d['photo_alt']}" loading="lazy" decoding="async">
       </div>
       <div class="text" data-reveal>
-        <p class="label" id="me-h">{d['bio_label']}</p>
+        <h2 class="label" id="me-h">{d['bio_label']}</h2>
         <p class="big">{d['bio'][0]}</p>
         <p>{d['bio'][1]}</p>
         <p>{d['bio'][2]}</p>
@@ -291,7 +292,7 @@ def page(d):
   <section class="statement" aria-label="{d['q']}">
     <div class="wrap">
       <div class="grid">
-        <p class="say" data-reveal>{d['say']}</p>
+        {f'<p class="say" data-reveal>{d["say"]}</p>' if d['say'] else ''}
         <h2 class="q" style="font:600 18px/1.4 var(--body{'-ar' if ar else ''});margin:0 0 12px">{d['q']}</h2>
         <p class="a">{d['a']}</p>
       </div>
@@ -347,6 +348,7 @@ def page(d):
           <source src="{P}assets/media/cloth-land.webm" type="video/webm">
           <source src="{P}assets/media/cloth-land.mp4" type="video/mp4">
         </video>
+        <canvas class="pane" aria-hidden="true"></canvas>
         <h2 id="ct-h">{d['contact_h']}</h2>
         <p>{d['contact_p']}</p>
         <p><a class="mail" href="mailto:mohamed@haddi.me" dir="ltr">mohamed@haddi.me</a></p>
@@ -355,24 +357,21 @@ def page(d):
   </section>
 </main>
 <footer class="site">
-  <svg class="scene" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
-    <defs><linearGradient id="tl-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky-top,#c9bfb0)"/><stop offset="1" style="stop-color:var(--sky-bottom,#ece7de)"/></linearGradient></defs>
-    <rect width="1440" height="600" fill="url(#tl-sky)"/>
-    <g class="body" transform="translate(720 260)"><g class="sun-rays"><line x1="-40.0" y1="-0.0" x2="-60.0" y2="-0.0"/><line x1="-28.3" y1="-28.3" x2="-42.4" y2="-42.4"/><line x1="-0.0" y1="-40.0" x2="-0.0" y2="-60.0"/><line x1="28.3" y1="-28.3" x2="42.4" y2="-42.4"/><line x1="40.0" y1="-0.0" x2="60.0" y2="-0.0"/></g><circle r="24" style="fill:var(--sun,#fbf8f2)"/></g>
-    <rect y="430" width="1440" height="170" style="fill:var(--sea,#c8bdad)"/>
-    <path class="wave" style="--t:0s;animation:none" d="M0 430H2880"/>
-    <path class="wave" style="--t:60s" d="M0 492 q45 -2.5 90 0 t90 0 q45 -2.5 90 0 t90 0 q45 -2.5 90 0 t90 0 q45 -2.5 90 0 t90 0 q45 -2.5 90 0 t90 0 q45 -2.5 90 0 t90 0 q45 -2.5 90 0 t90 0 q45 -2.5 90 0 t90 0 q45 -2.5 90 0 t90 0 q45 -2.5 90 0 t90 0 q45 -2.5 90 0 t90 0 q45 -2.5 90 0 t90 0 q45 -2.5 90 0 t90 0 q45 -2.5 90 0 t90 0 q45 -2.5 90 0 t90 0 q45 -2.5 90 0 t90 0"/><path class="wave" style="--t:44s" d="M0 518 q45 -3.5 90 0 t90 0 q45 -3.5 90 0 t90 0 q45 -3.5 90 0 t90 0 q45 -3.5 90 0 t90 0 q45 -3.5 90 0 t90 0 q45 -3.5 90 0 t90 0 q45 -3.5 90 0 t90 0 q45 -3.5 90 0 t90 0 q45 -3.5 90 0 t90 0 q45 -3.5 90 0 t90 0 q45 -3.5 90 0 t90 0 q45 -3.5 90 0 t90 0 q45 -3.5 90 0 t90 0 q45 -3.5 90 0 t90 0 q45 -3.5 90 0 t90 0 q45 -3.5 90 0 t90 0"/><path class="wave" style="--t:32s" d="M0 552 q45 -4.5 90 0 t90 0 q45 -4.5 90 0 t90 0 q45 -4.5 90 0 t90 0 q45 -4.5 90 0 t90 0 q45 -4.5 90 0 t90 0 q45 -4.5 90 0 t90 0 q45 -4.5 90 0 t90 0 q45 -4.5 90 0 t90 0 q45 -4.5 90 0 t90 0 q45 -4.5 90 0 t90 0 q45 -4.5 90 0 t90 0 q45 -4.5 90 0 t90 0 q45 -4.5 90 0 t90 0 q45 -4.5 90 0 t90 0 q45 -4.5 90 0 t90 0 q45 -4.5 90 0 t90 0"/>
-  </svg>
+  <div class="scene-stage" aria-hidden="true"><canvas class="engrave"></canvas><canvas class="tide"></canvas></div>
   <div class="wrap">
-    <span class="big">{logo.svg(label=None)}</span>
-    <div class="row">
-      <span>{d['footer_co']}</span>
-      <span>{d['footer_priv']}</span>
-      <span><a href="{link(d,'home')}">{d['footer_home']}</a> · <a href="{link(d, other_lang)}" lang="{other_lang}" hreflang="{other_lang}">{other_label}</a></span>
+    <div class="cols">
+      <div class="brandcol">
+        <a class="foot-mark" href="{link(d,'home')}" aria-label="{d['home']}">{logo.svg(label=None)}</a>
+        <p>{d['footer_co']}</p>
+      </div>
+      <div>{f'<p class="label">{d["footer_on"]}</p>' if d['footer_on'] else ''}<ul>{nav}</ul></div>
+      <div>{f'<p class="label">{d["footer_contact"]}</p>' if d['footer_contact'] else ''}<ul><li><a href="mailto:mohamed@haddi.me" dir="ltr">mohamed@haddi.me</a></li><li><a href="{link(d,'home')}">{d['footer_home']}</a></li><li><a href="{link(d, other_lang)}" lang="{other_lang}" hreflang="{other_lang}">{other_label}</a></li></ul></div>
     </div>
+    {f'<p class="fine">{d["footer_priv"]}</p>' if d['footer_priv'] else ''}
   </div>
 </footer>
 <script src="{P}assets/site.js" defer></script>
+<script src="{P}assets/footer.js" defer></script>
 {f'<script src="{P}assets/preview.js" defer></script>' if PREVIEW else ''}
 </body>
 </html>
