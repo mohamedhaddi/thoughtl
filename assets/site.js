@@ -123,6 +123,10 @@
     // the veil: none on the cover, full once 60% of the cover has gone
     const v = Math.min(1, y / (h * .6));
     root.style.setProperty('--v', q(v));
+    // after the contact card the cloth fades out to the plain ground, so the footer's picture sits on plain colour:
+    // from when the card's bottom comes up from the foot of the screen until it reaches the middle
+    const cb = card ? card.getBoundingClientRect().bottom : Infinity;
+    root.style.setProperty('--f', (Math.round(Math.min(1, Math.max(0, (innerHeight - cb) / (innerHeight * .5))) * 48) / 48).toFixed(3));
     // the header frosts once you scroll, and takes the logo once the cover's own logo has gone
     top?.classList.toggle('solid', y > 40);
     top?.classList.toggle('with-mark', !hero || hero.getBoundingClientRect().bottom < 80);

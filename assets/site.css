@@ -77,7 +77,8 @@ a:hover{text-decoration-thickness:2px}
 .cloth{position:fixed;inset:0;z-index:-2;overflow:hidden;background:var(--ground) var(--poster) center/cover no-repeat;--poster:url(media/poster-land.webp)}
 @media (max-aspect-ratio:3/4){.cloth{--poster:url(media/poster-port.webp)}}
 .cloth video{position:absolute;inset:-3%;width:106%;height:106%;max-width:none;object-fit:cover;filter:var(--cover-filter);transform:scale(calc(1 + var(--p,0) * .05));transition:filter .6s}
-.cloth::after{content:"";position:absolute;inset:0;background:var(--ground);opacity:calc(var(--v,0) * .86);transition:background-color .6s}
+/* --f takes the veil the rest of the way to plain ground after the contact card (site.js), so the footer sits on plain colour */
+.cloth::after{content:"";position:absolute;inset:0;background:var(--ground);opacity:calc(var(--v,0) * .86 + var(--f,0) * (1 - var(--v,0) * .86));transition:background-color .6s}
 :root[data-theme=dark] .cloth{--poster:url(media/poster-land-dark.webp)}
 @media (max-aspect-ratio:3/4){:root[data-theme=dark] .cloth{--poster:url(media/poster-port-dark.webp)}}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .cloth{--poster:url(media/poster-land-dark.webp)}}
