@@ -58,6 +58,16 @@ def svg(cls='mark', label='thoughtl', halo=False):
             f'<svg x="{DOTX:.1f}" y="{DOTY}" overflow="visible"><g class="dot"><path transform="translate({-DOTX:.1f},0)" d="{dot}"/></g></svg>'
             f'</svg>')
 
+# The logo as live text, set exactly as the homepage sets it (the same spans, the same hyphen rays turned about
+# 160% 75% of their box, the same kerning breaks at the inline-blocks), inside a box the size of the SVG frame above
+# with its baseline 1.213em down. A browser then draws it the way it draws the homepage's text, so it has the same
+# weight on every screen: macOS, for one, thickens text slightly when it renders it and doesn't thicken an SVG fill.
+def html(cls='mark', label='thoughtl'):
+    aria = f'role="img" aria-label="{label}"' if label else 'aria-hidden="true"'
+    rays = ''.join(f'<span class="ray" style="--r:{a}deg;--i:{i}">-</span>' for i, a in enumerate((0, 45, 90, 135, 180)))
+    return (f'<span class="{cls}" {aria}><span class="word"><span class="t">thought</span>'
+            f'<span class="l">l<span class="rays">{rays}</span></span><span class="dot">.</span></span></span>')
+
 META = dict(viewBox=VB, width_em=(RIGHT - LEFT) / 1000, height_em=(BOTTOM - TOP) / 1000, baseline_em=BOTTOM / 1000)
 if __name__ == '__main__':
     print(json.dumps(META))

@@ -117,27 +117,30 @@ nav.sections a:focus-visible{outline-offset:-2px}
 @media (max-width:1023px){nav.sections{display:none}}
 @media (max-width:420px){.top .wrap{gap:4px;padding-inline:16px}.tools{gap:0}.brand{font-size:26px}.tools a.lang{padding:10px 6px;font-size:14px}.btn{padding:0 12px;font-size:14px}}
 
-/* the logo, drawn from Hina Mincho's own outlines with the rays where his logo files have them.
+/* the logo, set as live text in Hina Mincho exactly as the homepage sets it, so a browser draws it with the same
+   weight there and here: "thought", the l with five hyphens turned about 160% 75% of their box (0 to 180 degrees),
+   the dot. Its box is the size the SVG version had (the cover's position below is measured on it) and the text's
+   baseline sits 1.213em down (the text block starts .0505em down, measured against the homepage).
    It plays the homepage's opening once a visit: rays fan out from the left, the dot drops.
    The cover keeps the homepage's amber light; the header and footer play it in plain ink. */
-.mark{display:inline-block;height:1.453em;width:3.3735em;vertical-align:-.24em;overflow:visible;fill:currentColor;direction:ltr}
-/* the rays are the font's own hyphen, filled like the letters (as the homepage sets them) */
-.mark .core{fill:currentColor}
-.mark .halo{fill:#ffb700;stroke:#ffb700;stroke-width:70;stroke-linejoin:round;opacity:0;filter:url(#tl-blur)}
-.mark .ray,.mark .dot{transform-box:view-box;transform-origin:0 0}
-.mark .ray{transform:rotate(var(--r))}
+@font-face{font-family:'thoughtl mark';font-display:block;font-weight:400;src:url(fonts/hina-mincho-latin-400-normal.woff2) format('woff2')}
+.mark{display:inline-block;position:relative;height:1.453em;width:3.3735em;vertical-align:-.24em;direction:ltr;
+  font-family:'thoughtl mark','Hina Mincho',serif;font-weight:400;font-style:normal;line-height:1;white-space:nowrap;letter-spacing:0;text-transform:none}
+.mark .word{position:absolute;left:0;top:.0505em;display:block;line-height:normal}
+.mark .l{position:relative;display:inline-block}
+.mark .rays{position:absolute;top:0;left:0;width:100%;height:0;display:block}
+.mark .ray{position:absolute;right:.325em;top:-.25em;line-height:1;transform-origin:160% 75%;transform:rotate(var(--r))}
+.mark .dot{display:inline-block;position:relative;transform-origin:bottom center}
 .mark.play .word{animation:markIn 1.2s ease-out both;animation-delay:calc(var(--d,0s) + .1s)}
 .mark.play .ray{animation:fanQuiet 2s cubic-bezier(.25,.1,.25,1) both;animation-delay:calc(var(--d,0s) + .5s + var(--i) * .1s)}
 .mark.play .dot{animation:dropQuiet 1.3s ease-in both;animation-delay:calc(var(--d,0s) + 1.9s)}
 .mark.play.glow .ray{animation-name:fanGlow}
-.mark.play.glow .halo{animation:halo 2s ease-out both;animation-delay:calc(var(--d,0s) + .5s + var(--i) * .1s)}
 .mark.play.glow .dot{animation-name:dropGlow}
 @keyframes markIn{from{opacity:0}to{opacity:1}}
 @keyframes fanQuiet{0%{transform:rotate(0);opacity:0}30%{opacity:.8}100%{transform:rotate(var(--r));opacity:1}}
-@keyframes fanGlow{0%{transform:rotate(0);opacity:0;color:#ffb700}30%{opacity:.8;color:#ffb700}60%{opacity:.9;color:#ffc800}85%{color:#ffd700}100%{transform:rotate(var(--r));opacity:1;color:var(--ink)}}
-@keyframes halo{0%{opacity:0}30%{opacity:.55}60%{opacity:.35}100%{opacity:0}}
-@keyframes dropQuiet{0%{opacity:0;transform:translateY(-390px)}20%{opacity:.8}50%{opacity:1;transform:scale(1.08)}65%{transform:translateY(-69px) scale(.95)}75%{transform:scale(1.03)}85%{transform:translateY(-23px) scale(.98)}100%{opacity:1;transform:none}}
-@keyframes dropGlow{0%{opacity:0;transform:translateY(-390px);color:#ffb700}20%{opacity:.8;color:#ffb700}50%{opacity:1;transform:scale(1.08);color:#ffc800}65%{transform:translateY(-69px) scale(.95);color:#d4b000}75%{transform:scale(1.03);color:#a88c00}85%{transform:translateY(-23px) scale(.98)}100%{opacity:1;transform:none;color:var(--ink)}}
+@keyframes fanGlow{0%{transform:rotate(0);opacity:0;color:#ffb700;text-shadow:0 0 .125em rgba(255,183,0,.9),0 0 .25em rgba(255,183,0,.6)}30%{opacity:.8;color:#ffb700;text-shadow:0 0 .19em rgba(255,183,0,.8),0 0 .31em rgba(255,183,0,.5)}60%{opacity:.9;color:#ffc800;text-shadow:0 0 .125em rgba(255,200,0,.6),0 0 .19em rgba(255,200,0,.4)}85%{color:#ffd700;text-shadow:0 0 .06em rgba(255,200,0,.3)}100%{transform:rotate(var(--r));opacity:1;color:var(--ink);text-shadow:none}}
+@keyframes dropQuiet{0%{opacity:0;transform:translateY(-.39em)}20%{opacity:.8}50%{opacity:1;transform:scale(1.08)}65%{transform:translateY(-.069em) scale(.95)}75%{transform:scale(1.03)}85%{transform:translateY(-.023em) scale(.98)}100%{opacity:1;transform:none}}
+@keyframes dropGlow{0%{opacity:0;transform:translateY(-.39em);color:#ffb700;text-shadow:0 0 .125em rgba(255,183,0,.9)}20%{opacity:.8;color:#ffb700}50%{opacity:1;transform:scale(1.08);color:#ffc800}65%{transform:translateY(-.069em) scale(.95);color:#d4b000}75%{transform:scale(1.03);color:#a88c00}85%{transform:translateY(-.023em) scale(.98)}100%{opacity:1;transform:none;color:var(--ink);text-shadow:none}}
 
 /* cover: the cloth with the logo, the headline at its foot */
 .cover{position:relative;min-height:max(560px,100svh);display:grid;grid-template-rows:1fr auto;padding-top:72px}
@@ -149,7 +152,7 @@ nav.sections a:focus-visible{outline-offset:-2px}
    own box starts at the t's pen position and puts the baseline 1.213em down, hence the offsets. The homepage reserves
    the same room for a scroll bar as About has (html, below), so 50% is the same centre on both. Arriving from the homepage the
    logo therefore doesn't move at all. */
-.cover .mark{position:absolute;font-size:5rem;left:calc(50% - 1.554em - 1.25px);top:calc(50% - .7755em)}
+.cover .mark{position:absolute;font-size:5rem;left:calc(50% - 1.565em + .67px);top:calc(50% - .7755em)}
 @media (max-width:768px){.cover .mark{font-size:4rem}}
 .cover .foot{grid-row:2}
 .cover .foot{padding-bottom:clamp(32px,6vh,72px);row-gap:20px;align-items:end}
