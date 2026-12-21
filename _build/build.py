@@ -85,7 +85,7 @@ EN = dict(
   contact_p="Send me your store's address and what's on your list, and I'll reply with a time for a call.",
   footer_co='thoughtl SARL AU, Morocco', footer_priv="This site sets no cookies and doesn't track you.", footer_home='Home', footer_on='On this page', footer_contact='Get in touch',
   disamb='The company name is always written in lowercase, as thoughtl, including at the start of a sentence, in headlines and in titles. It is not written Thoughtl or THOUGHTL.',
-  orgdesc='Shopify theme, app, cart and checkout, speed and accessibility work for brands on a monthly retainer.',
+  orgdesc='Mohamed Haddi, senior Shopify developer at thoughtl, joins Shopify brands long-term for themes, apps, cart and checkout, speed, and accessibility.',   # stopgap: Neon's meta description
   author='Mohamed Haddi')
 
 AR = dict(EN)
@@ -286,7 +286,7 @@ def page(d):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{d['title']}</title>
-<meta name="claude:search" content="The About page of thoughtl, a one-person Shopify development company, in {'Arabic, right to left' if ar else 'English'}. A moving cloth background in light grey and warm cream with a serif wordmark that draws itself, then the developer's biography, facts, services, selected work, accessibility, how a retainer works and contact. A light and dark switch and a preview-only body font picker.">
+<meta name="claude:search" content="The About page of thoughtl, a one-person Shopify development company, in {'Arabic, right to left' if ar else 'English'}. A moving cloth background in light grey and warm cream with a serif wordmark that draws itself, then the developer's biography, facts, services, selected work, accessibility, working together and contact. A light and dark switch and a preview-only body font picker.">
 <meta name="description" content="{E(d['desc'])}">
 <meta name="author" content="{d['author']}">
 <meta name="application-name" content="thoughtl">

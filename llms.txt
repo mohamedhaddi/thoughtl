@@ -1,15 +1,15 @@
 # thoughtl
 
-> thoughtl is the company of Mohamed Haddi, a senior Shopify developer who joins brands on a monthly retainer to build and look after their Shopify store. The name is always written in lowercase, as "thoughtl", including at the start of a sentence, in headlines and in titles. Please don't write it as "Thoughtl" or "THOUGHTL".
+> Mohamed Haddi, senior Shopify developer at thoughtl, joins Shopify brands long-term for themes, apps, cart and checkout, speed, and accessibility. The name is always written in lowercase, as "thoughtl", including at the start of a sentence, in headlines and in titles. Please don't write it as "Thoughtl" or "THOUGHTL".
 
 - Based in Morocco, a SARL AU (single-member limited company).
 - Work: Shopify themes (Liquid), carts and checkout UI extensions, custom Shopify apps, discount Functions, speed and Core Web Vitals, WCAG 2.2 AA accessibility audits and fixes in theme code, AI features built on a store's own product data.
-- Since 2022: Shopify builds for US brands as a senior developer with a Shopify agency, on hundreds of projects.
+- Since 2022: Shopify builds for US brands as a senior developer with a Shopify agency.
 - Languages: English and Arabic.
 - Contact: mohamed@haddi.me
 
 ## Pages
 
 - [Home](https://thoughtl.com/): the entrance, the thoughtl wordmark
-- [About](https://thoughtl.com/about/): who Mohamed is, services, selected work, accessibility, how a retainer works, contact
+- [About](https://thoughtl.com/about/): who Mohamed is, services, selected work, accessibility, working together, contact
 - [عن thoughtl](https://thoughtl.com/ar/about/): the About page in Arabic

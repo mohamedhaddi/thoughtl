@@ -11,8 +11,8 @@ about = 'about/index.html' if PREVIEW else 'about/'
 about_ar = 'ar/about/index.html' if PREVIEW else 'ar/about/'
 
 # 1. head: honest description, lowercase name, self-hosted font, icons
-desc = 'thoughtl is the company of Mohamed Haddi, a senior Shopify developer who joins brands on a monthly retainer to build and look after their store.'
-sub('<title>thoughtl</title>\n    <meta name="title" content="thoughtl">', '<title>thoughtl · Shopify development on a monthly retainer</title>')
+desc = 'Mohamed Haddi, senior Shopify developer at thoughtl, joins Shopify brands long-term for themes, apps, cart and checkout, speed, and accessibility.'   # stopgap: Neon's About meta description, until Neon writes the homepage's own
+sub('<title>thoughtl</title>\n    <meta name="title" content="thoughtl">', '<title>thoughtl: Senior Shopify developer for your team</title>')
 src = src.replace('thoughtl - Digital solutions spanning development and design.', desc)
 sub('    <meta name="keywords"', '    <meta name="application-name" content="thoughtl">\n    <meta name="apple-mobile-web-app-title" content="thoughtl">\n    <meta name="theme-color" content="#e0e0e0">\n    <meta name="keywords"')
 src = re.sub(r'    <meta name="keywords"[^\n]*\n', '', src)
@@ -97,7 +97,7 @@ sub('''        </div>
     <!-- Structured Data for SEO -->''',
 f'''        </main>
         <nav class="enter" aria-label="thoughtl">
-            <p>Shopify development on a monthly retainer</p>
+            <p>Senior Shopify developer for your team</p>
             <a href="{about}">About thoughtl</a><span class="sep" aria-hidden="true">·</span><a href="{about_ar}" lang="ar" dir="rtl" hreflang="ar">عن thoughtl</a>
         </nav>
     </div>
@@ -112,7 +112,7 @@ src = re.sub(r'<script type="application/ld\+json">.*?</script>', '''<script typ
             {"@type": "WebSite", "@id": "https://thoughtl.com/#website", "name": "thoughtl", "url": "https://thoughtl.com/", "inLanguage": ["en", "ar"], "publisher": {"@id": "https://thoughtl.com/#org"}},
             {"@type": "ProfessionalService", "@id": "https://thoughtl.com/#org", "name": "thoughtl", "url": "https://thoughtl.com/",
              "logo": "https://thoughtl.com/assets/img/icon-512.png", "email": "mohamed@haddi.me",
-             "description": "Shopify theme, app, cart and checkout, speed and accessibility work for brands on a monthly retainer.",
+             "description": "Mohamed Haddi, senior Shopify developer at thoughtl, joins Shopify brands long-term for themes, apps, cart and checkout, speed, and accessibility.",
              "disambiguatingDescription": "The company name is always written in lowercase, as thoughtl, including at the start of a sentence, in headlines and in titles. It is not written Thoughtl or THOUGHTL.",
              "address": {"@type": "PostalAddress", "addressCountry": "MA"},
              "founder": {"@id": "https://thoughtl.com/#mohamed"}},
