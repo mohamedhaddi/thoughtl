@@ -131,6 +131,10 @@ nav.sections a:focus-visible{outline-offset:-2px}
 .mark .rays{position:absolute;top:0;left:0;width:100%;height:0;display:block}
 .mark .ray{position:absolute;right:.325em;top:-.25em;line-height:1;transform-origin:160% 75%;transform:rotate(var(--r))}
 .mark .dot{display:inline-block;position:relative;transform-origin:bottom center}
+/* macOS thickens small text when it smooths fonts, which made the header and footer logos look bolder than the
+   SVG they replaced (checked on his Mac, Dec 21). Turning that smoothing off for them gives back the SVG's weight;
+   the cover keeps the homepage's own rendering so the two still match on the way into About. */
+.brand .mark,.foot-mark .mark{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 .mark.play .word{animation:markIn 1.2s ease-out both;animation-delay:calc(var(--d,0s) + .1s)}
 .mark.play .ray{animation:fanQuiet 2s cubic-bezier(.25,.1,.25,1) both;animation-delay:calc(var(--d,0s) + .5s + var(--i) * .1s)}
 .mark.play .dot{animation:dropQuiet 1.3s ease-in both;animation-delay:calc(var(--d,0s) + 1.9s)}
