@@ -13,7 +13,7 @@
     set(k, v){ try { sessionStorage.setItem(k, v); } catch {} }
   };
   const t = ar
-    ? { system:'المظهر: حسب الجهاز', light:'المظهر: فاتح', dark:'المظهر: داكن', pause:'إيقاف حركة القماش', play:'تشغيل حركة القماش' }
+    ? { system:'التبديل إلى الوضع الفاتح', light:'التبديل إلى الوضع الداكن', dark:'التبديل إلى إعداد الجهاز', pause:'إيقاف حركة الخلفية', play:'تشغيل حركة الخلفية' }   // Neon's Arabic
     // English labels are Neon's. The button names what a press does next: from the device's theme it goes to light,
     // from light to dark, from dark back to the device's.
     : { system:'Switch to light theme', light:'Switch to dark theme', dark:'Switch to device theme', pause:'Pause background animation', play:'Play background animation' };
