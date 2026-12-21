@@ -112,7 +112,7 @@ nav.sections a:focus-visible{outline-offset:-2px}
 .icon{inline-size:44px;block-size:44px;display:inline-grid;place-items:center;background:none;border:0;color:inherit;cursor:pointer;padding:0;transition:background-color .3s var(--ease)}
 .icon:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
 .icon svg{width:20px;height:20px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;background:var(--ink);color:var(--ground);text-decoration:none;font-weight:600;font-size:15px;transition:opacity .3s var(--ease)}
+.btn{display:inline-flex;align-items:center;flex-shrink:0;white-space:nowrap;min-height:44px;padding:0 20px;background:var(--ink);color:var(--ground);text-decoration:none;font-weight:600;font-size:15px;transition:opacity .3s var(--ease)}
 .btn:hover{opacity:.85}
 @media (max-width:1023px){nav.sections{display:none}}
 @media (max-width:420px){.top .wrap{gap:4px;padding-inline:16px}.tools{gap:0}.brand{font-size:26px}.tools a.lang{padding:10px 6px;font-size:14px}.btn{padding:0 12px;font-size:14px}}
