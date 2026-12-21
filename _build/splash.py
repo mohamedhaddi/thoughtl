@@ -169,7 +169,9 @@ sub("""            // Check if video is already loaded""", """            if (fr
             });
 
             // Check if video is already loaded""")
-sub("""        @view-transition { navigation: auto; }""", """        @view-transition { navigation: auto; }
+sub("""        @view-transition { navigation: auto; }""", """        /* the same room for a scroll bar as the About pages have, so the logo sits in the same place on both */
+        html { scrollbar-gutter: stable; }
+        @view-transition { navigation: auto; }
         /* back from About the wordmark is already in these pixels: swap it on the spot */
         ::view-transition-old(tl-hero) { animation: none; opacity: 0; }
         ::view-transition-group(splash-mark), ::view-transition-new(splash-mark) { animation: none; }

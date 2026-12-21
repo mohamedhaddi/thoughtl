@@ -144,9 +144,10 @@ nav.sections a:focus-visible{outline-offset:-2px}
 .cover .centre{position:absolute;inset:0 0 auto;height:100vh;pointer-events:none;transform:translateY(calc(var(--p,0) * -48px));opacity:calc(1 - var(--p,0) * 1.4)}
 /* the homepage's wordmark, to the pixel: same size (5rem, 4rem on narrow screens), its baseline .4375em below the middle of
    the screen and its first letter 1.554em left of centre, as the homepage sets "thoughtl." in Hina Mincho. The outline's
-   own box starts just before the t (measured: .028em) and puts the baseline 1.213em down, hence the offsets. Arriving from the homepage the
+   own box starts at the t's pen position and puts the baseline 1.213em down, hence the offsets. The homepage reserves
+   the same room for a scroll bar as About has (html, below), so 50% is the same centre on both. Arriving from the homepage the
    logo therefore doesn't move at all. */
-.cover .mark{position:absolute;font-size:5rem;left:calc(50% - 1.582em);top:calc(50% - .7755em)}
+.cover .mark{position:absolute;font-size:5rem;left:calc(50% - 1.554em - 1.25px);top:calc(50% - .7755em)}
 @media (max-width:768px){.cover .mark{font-size:4rem}}
 .cover .foot{grid-row:2}
 .cover .foot{padding-bottom:clamp(32px,6vh,72px);row-gap:20px;align-items:end}
@@ -314,6 +315,10 @@ footer.site .dunes.day{mix-blend-mode:multiply}
 @view-transition{navigation:auto}
 /* a pull down at the top goes to the homepage, so the browser's own pull-to-refresh stays out of its way */
 html{overscroll-behavior-y:none}
+/* where a browser shows scroll bars that take up width, the homepage keeps the same room for one as About, which
+   scrolls, so the page centre (and the logo on it) is the same on both. Where scroll bars float over the page, this
+   reserves nothing. */
+html{scrollbar-gutter:stable}
 .top{view-transition-name:tl-header}
 .cover .centre .mark{view-transition-name:tl-hero}
 .cover .foot{view-transition-name:tl-foot}
