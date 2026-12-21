@@ -99,10 +99,13 @@
     hero?.classList.add('play', 'glow');
     head?.classList.add('play');
   }
-  if (foot && !reduce && 'IntersectionObserver' in window) {
+  // the footer's logo plays once a visit when it comes into view. It is set to its opening's first frame (hidden)
+  // from the start, so it can't be seen drawn while it scrolls in and then vanish as the opening begins
+  if (foot && !reduce && 'IntersectionObserver' in window && !session.get('tl-foot')) {
+    foot.classList.add('play', 'wait');
     const fio = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
-      if (!session.get('tl-foot')) { foot.classList.add('play'); session.set('tl-foot', '1'); }
+      foot.classList.remove('wait'); session.set('tl-foot', '1');
       fio.disconnect();
     }, { threshold: .6 });
     fio.observe(foot);
