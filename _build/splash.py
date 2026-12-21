@@ -11,9 +11,11 @@ about = 'about/index.html' if PREVIEW else 'about/'
 about_ar = 'ar/about/index.html' if PREVIEW else 'ar/about/'
 
 # 1. head: honest description, lowercase name, self-hosted font, icons
-desc = 'Mohamed Haddi, senior Shopify developer at thoughtl, joins Shopify brands long-term for themes, apps, cart and checkout, speed, and accessibility.'   # stopgap: Neon's About meta description, until Neon writes the homepage's own
-sub('<title>thoughtl</title>\n    <meta name="title" content="thoughtl">', '<title>thoughtl: Senior Shopify developer for your team</title>')
-src = src.replace('thoughtl - Digital solutions spanning development and design.', desc)
+desc = 'thoughtl is the one-person Shopify development company of Mohamed Haddi. Themes, apps, cart and checkout, speed, and accessibility for Shopify brands.'   # Neon, site strings round (Dec 21)
+social = "thoughtl is Mohamed Haddi's one-person Shopify development company, working with brands on their stores."   # Neon
+sub('<title>thoughtl</title>\n    <meta name="title" content="thoughtl">', '<title>thoughtl: Shopify development by Mohamed Haddi</title>')
+sub('<meta name="description" content="thoughtl - Digital solutions spanning development and design.">', '<meta name="description" content="' + desc + '">')
+src = src.replace('thoughtl - Digital solutions spanning development and design.', social.replace("'", '&#39;'))
 sub('    <meta name="keywords"', '    <meta name="application-name" content="thoughtl">\n    <meta name="apple-mobile-web-app-title" content="thoughtl">\n    <meta name="theme-color" content="#e0e0e0">\n    <meta name="keywords"')
 src = re.sub(r'    <meta name="keywords"[^\n]*\n', '', src)
 sub('<meta property="og:type" content="website">', '<meta property="og:type" content="website">\n    <meta property="og:site_name" content="thoughtl">\n    <meta property="og:image" content="https://thoughtl.com/assets/img/og.jpg">')
@@ -97,8 +99,8 @@ sub('''        </div>
     <!-- Structured Data for SEO -->''',
 f'''        </main>
         <nav class="enter" aria-label="thoughtl">
-            <p>Senior Shopify developer for your team</p>
-            <a href="{about}">About thoughtl</a><span class="sep" aria-hidden="true">·</span><a href="{about_ar}" lang="ar" dir="rtl" hreflang="ar">عن thoughtl</a>
+            <p>One-person Shopify development company</p>
+            <a href="{about}">About</a><span class="sep" aria-hidden="true">·</span><a href="{about_ar}" lang="ar" dir="rtl" hreflang="ar">عن thoughtl</a>
         </nav>
     </div>
     
@@ -112,7 +114,7 @@ src = re.sub(r'<script type="application/ld\+json">.*?</script>', '''<script typ
             {"@type": "WebSite", "@id": "https://thoughtl.com/#website", "name": "thoughtl", "url": "https://thoughtl.com/", "inLanguage": ["en", "ar"], "publisher": {"@id": "https://thoughtl.com/#org"}},
             {"@type": "ProfessionalService", "@id": "https://thoughtl.com/#org", "name": "thoughtl", "url": "https://thoughtl.com/",
              "logo": "https://thoughtl.com/assets/img/icon-512.png", "email": "mohamed@haddi.me",
-             "description": "Mohamed Haddi, senior Shopify developer at thoughtl, joins Shopify brands long-term for themes, apps, cart and checkout, speed, and accessibility.",
+             "description": "thoughtl is a one-person Shopify development company founded in Morocco by senior Shopify developer Mohamed Haddi. It works with Shopify brands on themes, cart and checkout, custom apps, Shopify Functions, site speed, WCAG 2.2 AA accessibility, and AI features built on the store's own product data, in English and Arabic.",
              "disambiguatingDescription": "The company name is always written in lowercase, as thoughtl, including at the start of a sentence, in headlines and in titles. It is not written Thoughtl or THOUGHTL.",
              "address": {"@type": "PostalAddress", "addressCountry": "MA"},
              "founder": {"@id": "https://thoughtl.com/#mohamed"}},

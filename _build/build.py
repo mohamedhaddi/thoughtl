@@ -240,6 +240,9 @@ EN.update(
   footer_on='On this page', footer_site='Site', footer_contact='Contact',
   skip='Skip to main content', email_btn='Email me',
   theme='Switch to light theme', pause='Pause background animation',
+  orgdesc="thoughtl is a one-person Shopify development company founded in Morocco by senior Shopify developer Mohamed Haddi. It works with Shopify brands on themes, cart and checkout, custom apps, Shopify Functions, site speed, WCAG 2.2 AA accessibility, and AI features built on the store's own product data, in English and Arabic.",   # Neon, site strings round: the company, as on the homepage
+  pagedesc='Background, experience, services, selected work, WCAG 2.2 AA accessibility audits, and how to work with Mohamed Haddi, senior Shopify developer and founder of thoughtl.',   # Neon: the About page itself
+  aisummary="This page introduces Mohamed Haddi and his one-person Shopify development company, thoughtl, for founders, e-commerce leads, and in-house teams at Shopify brands deciding whether to work with him.\n- About me: Covers his background in Morocco, web work since 2014, Shopify agency work since August 2022 (500+ tasks across 60+ clients), founding thoughtl in February 2025, his dual training in development and design, and how he reads store code, reviews every commit, and tests in a real browser.\n- Numbers strip: Highlights four figures: 12 years building for the web, 55+ Shopify stores worked on, 8+ stores on Shopify Plus, and 7 Shopify apps built.\n- What is thoughtl?: Explains that thoughtl is a one-person Shopify development company where clients talk directly to the developer writing the code, in English or Arabic.\n- Services: Lists four areas of work: theme work, cart and checkout, custom apps and Shopify Functions, and speed, WCAG 2.2 AA accessibility, and AI features grounded in the store's own product data.\n- Selected work: Summarizes six anonymized builds for US brands (multi-truck delivery cart, VIN/model vehicle lift finder, kitchen bundle builder with a discount Function, metaobject finish picker across 25,000 products, expandable cart bundles labeled for warehouse packing, and store speed improvements) and invites visitors to email for the full portfolio.\n- Two client quotes: Includes two verbatim quotes from an appliance retailer and a spice brand.\n- Accessibility: Explains US claims and the June 2025 European Accessibility Act, why overlay widgets do not fix theme code, his WCAG 2.2 Level AA audit and theme-level fix work (including 40+ fixes for a US home-appliance brand), and his four-step audit process.\n- Working together: Details his preference for long-term work as part of a brand's team (set up as a salaried position, a contract, or a monthly retainer, part-time or full-time), how day-to-day work runs, how changes are tested and released safely, how to start with a small first piece of work, and languages supported.\n- Contact card: Invites brands to email their store address and list of needs to mohamed@haddi.me to set up a call.",   # Neon: the page summary for AI readers
   nav=[('#me','About'),('#work','Work'),('#working-together','Working together'),('#accessibility','Accessibility')])
 
 ICON_THEME = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg>'
@@ -256,7 +259,7 @@ def ld(d):
     url = SITE + d['path']
     g = {"@context":"https://schema.org","@graph":[
       {"@type":"WebSite","@id":SITE+"/#website","name":"thoughtl","url":SITE+"/","inLanguage":["en","ar"],"publisher":{"@id":SITE+"/#org"}},
-      {"@type":"AboutPage","@id":url+"#page","url":url,"name":d['title'],"inLanguage":d['lang'],"isPartOf":{"@id":SITE+"/#website"},"about":{"@id":SITE+"/#org"}},
+      {"@type":"AboutPage","@id":url+"#page","url":url,"name":d['title'],"inLanguage":d['lang'],**({"description":d["pagedesc"]} if d.get("pagedesc") else {}),"isPartOf":{"@id":SITE+"/#website"},"about":{"@id":SITE+"/#org"}},
       {"@type":"ProfessionalService","@id":SITE+"/#org","name":"thoughtl","url":SITE+"/","email":"mohamed@haddi.me",
        "logo":SITE+"/assets/img/icon-512.png","image":SITE+"/assets/img/og.jpg","description":d['orgdesc'],
        "disambiguatingDescription":d['disamb'],"founder":{"@id":SITE+"/#mohamed"},
@@ -286,7 +289,7 @@ def page(d):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{d['title']}</title>
-<meta name="claude:search" content="The About page of thoughtl, a one-person Shopify development company, in {'Arabic, right to left' if ar else 'English'}. A moving cloth background in light grey and warm cream with a serif wordmark that draws itself, then the developer's biography, facts, services, selected work, accessibility, working together and contact. A light and dark switch and a preview-only body font picker.">
+<meta name="claude:search" content="{E(d['aisummary']) if d.get('aisummary') else f"""The About page of thoughtl, a one-person Shopify development company, in {'Arabic, right to left' if ar else 'English'}. A moving cloth background in light grey and warm cream with a serif wordmark that draws itself, then the developer's biography, facts, services, selected work, accessibility, working together and contact. A light and dark switch and a preview-only body font picker."""}">
 <meta name="description" content="{E(d['desc'])}">
 <meta name="author" content="{d['author']}">
 <meta name="application-name" content="thoughtl">

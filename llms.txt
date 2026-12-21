@@ -1,15 +1,21 @@
 # thoughtl
 
-> Mohamed Haddi, senior Shopify developer at thoughtl, joins Shopify brands long-term for themes, apps, cart and checkout, speed, and accessibility. The name is always written in lowercase, as "thoughtl", including at the start of a sentence, in headlines and in titles. Please don't write it as "Thoughtl" or "THOUGHTL".
+thoughtl is the one-person Shopify development company of Mohamed Haddi, a senior Shopify developer based in Morocco.
 
-- Based in Morocco, a SARL AU (single-member limited company).
-- Work: Shopify themes (Liquid), carts and checkout UI extensions, custom Shopify apps, discount Functions, speed and Core Web Vitals, WCAG 2.2 AA accessibility audits and fixes in theme code, AI features built on a store's own product data.
-- Since 2022: Shopify builds for US brands as a senior developer with a Shopify agency.
+## Name
+
+The company name is always written "thoughtl" in lowercase, including at the start of a sentence or in a title.
+
+## Facts
+
+- thoughtl is a SARL AU registered in Morocco.
+- Work covers Shopify themes, cart and checkout, custom apps and Shopify Functions, site speed, WCAG 2.2 AA accessibility, and AI features built on the store's own product data.
+- Since 2022, Mohamed Haddi has worked as a senior developer with a US Shopify agency, shipping 500+ tasks across 60+ clients.
 - Languages: English and Arabic.
 - Contact: mohamed@haddi.me
 
 ## Pages
 
-- [Home](https://thoughtl.com/): the entrance, the thoughtl wordmark
-- [About](https://thoughtl.com/about/): who Mohamed is, services, selected work, accessibility, working together, contact
-- [عن thoughtl](https://thoughtl.com/ar/about/): the About page in Arabic
+- [Homepage](https://thoughtl.com/): Introduces thoughtl and links to the About page.
+- [About](https://thoughtl.com/about/): Full details on Mohamed Haddi's background, services, anonymized work examples, accessibility audits, how he works with teams, and contact information.
+- [Arabic version](https://thoughtl.com/ar/about/): Arabic-language version of the site.
