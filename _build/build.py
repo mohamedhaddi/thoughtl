@@ -264,7 +264,7 @@ def ld(d):
     return json.dumps(g, ensure_ascii=False, indent=1)
 
 def page(d):
-    PREVIEW_HEAD = ";for(const k of ['footer']){var v=localStorage.getItem('v-'+k);if(v&&!['cloth','horizon','auto','hide','solid','glass'].includes(v))document.documentElement.dataset[k]=v}" if PREVIEW else ''
+    PREVIEW_HEAD = ";for(const k of ['footer']){var v=localStorage.getItem('v-'+k);if(v&&!['cloth','horizon','auto','hide','solid','glass','dunes'].includes(v))document.documentElement.dataset[k]=v}" if PREVIEW else ''
     P = d['depth']; ar = d['lang'] == 'ar'
     nav = ''.join(f'<li><a href="{h}">{t}</a></li>' for h, t in d['nav'])
     facts = ''.join(f'<li data-reveal><b><bdi dir="auto">{b}</bdi></b><span>{s}</span></li>' for b, s in d['facts'])   # the block follows the page direction; a figure with Arabic in it (ث) reads right to left, a bare figure stays as written
@@ -427,7 +427,6 @@ def page(d):
   </section>
 </main>
 <footer class="site">
-  <div class="scene-stage" aria-hidden="true"><canvas class="engrave"></canvas><canvas class="tide"></canvas></div>
   <div class="wrap">
     <div class="cols">
       <div class="brandcol">
@@ -440,9 +439,9 @@ def page(d):
     </div>
     {f'<p class="fine">{d["footer_priv"]}</p>' if d['footer_priv'] else ''}
   </div>
+  <div class="scene-stage" aria-hidden="true"><picture class="scene dunes day"><source type="image/avif" srcset="{P}assets/img/foot-dunes-day-1280.avif 1280w, {P}assets/img/foot-dunes-day-2560.avif 2560w" sizes="100vw"><img src="{P}assets/img/foot-dunes-day-1280.webp" srcset="{P}assets/img/foot-dunes-day-1280.webp 1280w, {P}assets/img/foot-dunes-day-2560.webp 2560w" sizes="100vw" width="2560" height="1097" alt="" loading="lazy" decoding="async"></picture><picture class="scene dunes night"><source type="image/avif" srcset="{P}assets/img/foot-dunes-night-1280.avif 1280w, {P}assets/img/foot-dunes-night-2560.avif 2560w" sizes="100vw"><img src="{P}assets/img/foot-dunes-night-1280.webp" srcset="{P}assets/img/foot-dunes-night-1280.webp 1280w, {P}assets/img/foot-dunes-night-2560.webp 2560w" sizes="100vw" width="2560" height="1097" alt="" loading="lazy" decoding="async"></picture><picture class="scene coast day"><source type="image/avif" srcset="{P}assets/img/foot-coast-day-1280.avif 1280w, {P}assets/img/foot-coast-day-2560.avif 2560w" sizes="100vw"><img src="{P}assets/img/foot-coast-day-1280.webp" srcset="{P}assets/img/foot-coast-day-1280.webp 1280w, {P}assets/img/foot-coast-day-2560.webp 2560w" sizes="100vw" width="2560" height="1097" alt="" loading="lazy" decoding="async"></picture><picture class="scene coast night"><source type="image/avif" srcset="{P}assets/img/foot-coast-night-1280.avif 1280w, {P}assets/img/foot-coast-night-2560.avif 2560w" sizes="100vw"><img src="{P}assets/img/foot-coast-night-1280.webp" srcset="{P}assets/img/foot-coast-night-1280.webp 1280w, {P}assets/img/foot-coast-night-2560.webp 2560w" sizes="100vw" width="2560" height="1097" alt="" loading="lazy" decoding="async"></picture></div>
 </footer>
 <script src="{P}assets/site.js" defer></script>
-<script src="{P}assets/footer.js" defer></script>
 {f'<script src="{P}assets/preview.js" defer></script>' if PREVIEW else ''}
 </body>
 </html>
