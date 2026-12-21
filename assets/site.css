@@ -142,6 +142,8 @@ nav.sections a:focus-visible{outline-offset:-2px}
 .mark.play .dot{animation:dropQuiet 1.3s ease-in both;animation-delay:calc(var(--d,0s) + 1.9s)}
 .mark.play.glow .ray{animation-name:fanGlow}
 .mark.play.glow .dot{animation-name:dropGlow}
+/* the footer's logo waits on its opening's first frame until it comes into view (site.js) */
+.mark.play.wait .word,.mark.play.wait .ray,.mark.play.wait .dot{animation-play-state:paused}
 @keyframes markIn{from{opacity:0}to{opacity:1}}
 @keyframes fanQuiet{0%{transform:rotate(0);opacity:0}30%{opacity:.8}100%{transform:rotate(var(--r));opacity:1}}
 @keyframes fanGlow{0%{transform:rotate(0);opacity:0;color:#ffb700;text-shadow:0 0 .125em rgba(255,183,0,.9),0 0 .25em rgba(255,183,0,.6)}30%{opacity:.8;color:#ffb700;text-shadow:0 0 .19em rgba(255,183,0,.8),0 0 .31em rgba(255,183,0,.5)}60%{opacity:.9;color:#ffc800;text-shadow:0 0 .125em rgba(255,200,0,.6),0 0 .19em rgba(255,200,0,.4)}85%{color:#ffd700;text-shadow:0 0 .06em rgba(255,200,0,.3)}100%{transform:rotate(var(--r));opacity:1;color:var(--ink);text-shadow:none}}
