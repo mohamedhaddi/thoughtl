@@ -265,11 +265,8 @@ p{margin:0 0 16px;max-width:68ch}
 .contact .mail{font:400 clamp(26px,3.4vw,44px)/1.2 var(--display);color:var(--night-ink);overflow-wrap:anywhere}
 .contact .card :focus-visible{outline-color:var(--night-ink)}
 
-/* footer: a scene at the foot of the page, the way an engraved plate ends a book. The links sit
-   on plain ground above it. Three versions to try (data-footer), drawn by footer.js:
-   dunes (default): engraved dunes with a small caravan crossing them; shore: the Atlantic from
-   the beach, engraved, with the swell moving; tide: the beach seen from above, a wave washing
-   over a wordmark pressed into the sand. */
+/* footer: a picture at the foot of the page, the way an engraved plate ends a book, with the links on its
+   sky. Versions to try (data-footer): dunes (default), coast, rider, atlas, oasis. */
 footer.site{position:relative;display:flex;flex-direction:column;overflow:hidden;color:var(--ink)}
 footer.site .wrap{position:relative;z-index:1;padding-block:72px 0;width:100%}
 footer.site .cols{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:40px 48px;padding-bottom:28px;border-bottom:1px solid var(--rule)}
@@ -282,7 +279,7 @@ footer.site ul a:hover{color:var(--ink);background-size:100% 1px}
 footer.site .fine{margin:0;padding-block:16px;font-size:13px;color:var(--muted)}
 /* the scene: one picture along the bottom of the footer, with a day plate and a night plate. It rises out of the
    page's own ground through a soft fade, so there is no edge where the picture starts. Dunes and coast were made
-   in Gemini for this site (Dec 21); prompts and files are in thoughtl-site-research/footer-generated/ */
+   as are rider, atlas and oasis, all in Gemini for this site (Dec 21); prompts and files are in thoughtl-site-research/footer-generated/ */
 /* the picture keeps its own proportions at the full width of the screen and sits under the end of the footer: its
    sky runs up behind the links (pulled up by about a quarter of the screen's width) and fades into the page's ground,
    and the land starts just below the last line of links, at every width */
@@ -294,14 +291,14 @@ footer.site .scene-stage{position:relative;z-index:0;width:100%;aspect-ratio:256
 @media (max-width:760px){footer.site .scene-stage,:root[data-footer=coast] footer.site .scene-stage{aspect-ratio:auto;height:82vw;margin-top:-26vw}}
 footer.site .scene{display:none;position:absolute;inset:0}
 footer.site .scene img{width:100%;height:100%;object-fit:cover;object-position:50% 100%;display:block}
-/* ink on paper is multiplied onto the cloth, so the paper disappears and only the lines stay */
-footer.site .dunes.day{mix-blend-mode:multiply}
-:root:not([data-footer]) footer.site .dunes.day,:root[data-footer=dunes] footer.site .dunes.day,:root[data-footer=coast] footer.site .coast.day{display:block}
+/* drawings on paper are multiplied onto the cloth, so the paper disappears and only the lines stay */
+footer.site .dunes.day,footer.site .atlas.day,footer.site .oasis.day{mix-blend-mode:multiply}
+:root:not([data-footer]) footer.site .dunes.day,:root[data-footer=dunes] footer.site .dunes.day,:root[data-footer=coast] footer.site .coast.day,:root[data-footer=rider] footer.site .rider.day,:root[data-footer=atlas] footer.site .atlas.day,:root[data-footer=oasis] footer.site .oasis.day{display:block}
 :root[data-theme=dark] footer.site .day{display:none!important}
-:root[data-theme=dark]:not([data-footer]) footer.site .dunes.night,:root[data-theme=dark][data-footer=dunes] footer.site .dunes.night,:root[data-theme=dark][data-footer=coast] footer.site .coast.night{display:block}
+:root[data-theme=dark]:not([data-footer]) footer.site .dunes.night,:root[data-theme=dark][data-footer=dunes] footer.site .dunes.night,:root[data-theme=dark][data-footer=coast] footer.site .coast.night,:root[data-theme=dark][data-footer=rider] footer.site .rider.night,:root[data-theme=dark][data-footer=atlas] footer.site .atlas.night,:root[data-theme=dark][data-footer=oasis] footer.site .oasis.night{display:block}
 @media (prefers-color-scheme:dark){
   :root:not([data-theme=light]) footer.site .day{display:none!important}
-  :root:not([data-theme=light]):not([data-footer]) footer.site .dunes.night,:root:not([data-theme=light])[data-footer=dunes] footer.site .dunes.night,:root:not([data-theme=light])[data-footer=coast] footer.site .coast.night{display:block}
+  :root:not([data-theme=light]):not([data-footer]) footer.site .dunes.night,:root:not([data-theme=light])[data-footer=dunes] footer.site .dunes.night,:root:not([data-theme=light])[data-footer=coast] footer.site .coast.night,:root:not([data-theme=light])[data-footer=rider] footer.site .rider.night,:root:not([data-theme=light])[data-footer=atlas] footer.site .atlas.night,:root:not([data-theme=light])[data-footer=oasis] footer.site .oasis.night{display:block}
 }
 @media (max-width:760px){footer.site .cols{grid-template-columns:1fr 1fr}footer.site .brandcol{grid-column:1/-1}}
 
