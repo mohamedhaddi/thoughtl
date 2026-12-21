@@ -73,16 +73,21 @@ sub('    </style>\n</head>', '''
     </style>
 </head>''')
 
-# 3. video: landscape on wide screens, portrait on tall ones, small WebM first, poster, no fallback text
+# 3. video: landscape on wide screens, portrait on tall ones, a 4K landscape for large high-density screens; AV1 first, then VP9, then H.264; no fallback text
 sub('''<video id="background-video" autoplay muted loop playsinline>
                 <source src="./white-cloth.mp4" type="video/mp4">
                 <!-- Fallback message if video doesn't load -->
                 Your browser does not support the video tag.
             </video>''',
 '''<video id="background-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
-                <source src="assets/media/cloth-port.webm" type="video/webm" media="(max-aspect-ratio: 3/4)">
+                <source src="assets/media/cloth-port-av1.mp4" type="video/mp4; codecs=av01.0.12M.10" media="(max-aspect-ratio: 3/4)">
+                <source src="assets/media/cloth-port.webm" type="video/webm; codecs=vp9" media="(max-aspect-ratio: 3/4)">
                 <source src="assets/media/cloth-port.mp4" type="video/mp4" media="(max-aspect-ratio: 3/4)">
-                <source src="assets/media/cloth-land.webm" type="video/webm">
+                <source src="assets/media/cloth-land-4k-av1.mp4" type="video/mp4; codecs=av01.0.12M.10" media="(min-width: 1300px) and (min-resolution: 2dppx), (min-width: 1300px) and (-webkit-min-device-pixel-ratio: 2), (min-width: 2800px)">
+                <source src="assets/media/cloth-land-4k.webm" type="video/webm; codecs=vp9" media="(min-width: 1300px) and (min-resolution: 2dppx), (min-width: 1300px) and (-webkit-min-device-pixel-ratio: 2), (min-width: 2800px)">
+                <source src="assets/media/cloth-land-4k.mp4" type="video/mp4; codecs=avc1.640033" media="(min-width: 1300px) and (min-resolution: 2dppx), (min-width: 1300px) and (-webkit-min-device-pixel-ratio: 2), (min-width: 2800px)">
+                <source src="assets/media/cloth-land-av1.mp4" type="video/mp4; codecs=av01.0.12M.10">
+                <source src="assets/media/cloth-land.webm" type="video/webm; codecs=vp9">
                 <source src="assets/media/cloth-land.mp4" type="video/mp4">
             </video>''')
 sub('<div class="content">', '<main class="content">')

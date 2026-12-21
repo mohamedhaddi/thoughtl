@@ -376,6 +376,9 @@ def page(d):
     <source src="{P}assets/media/cloth-port-av1.mp4" type="video/mp4; codecs=av01.0.12M.10" media="(max-aspect-ratio: 3/4)">
     <source src="{P}assets/media/cloth-port.webm" type="video/webm; codecs=vp9" media="(max-aspect-ratio: 3/4)">
     <source src="{P}assets/media/cloth-port.mp4" type="video/mp4" media="(max-aspect-ratio: 3/4)">
+    <source src="{P}assets/media/cloth-land-4k-av1.mp4" type="video/mp4; codecs=av01.0.12M.10" media="(min-width: 1300px) and (min-resolution: 2dppx), (min-width: 1300px) and (-webkit-min-device-pixel-ratio: 2), (min-width: 2800px)">
+    <source src="{P}assets/media/cloth-land-4k.webm" type="video/webm; codecs=vp9" media="(min-width: 1300px) and (min-resolution: 2dppx), (min-width: 1300px) and (-webkit-min-device-pixel-ratio: 2), (min-width: 2800px)">
+    <source src="{P}assets/media/cloth-land-4k.mp4" type="video/mp4; codecs=avc1.640033" media="(min-width: 1300px) and (min-resolution: 2dppx), (min-width: 1300px) and (-webkit-min-device-pixel-ratio: 2), (min-width: 2800px)">
     <source src="{P}assets/media/cloth-land-av1.mp4" type="video/mp4; codecs=av01.0.12M.10">
     <source src="{P}assets/media/cloth-land.webm" type="video/webm; codecs=vp9">
     <source src="{P}assets/media/cloth-land.mp4" type="video/mp4">
