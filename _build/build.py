@@ -95,7 +95,7 @@ AR.update(
   desc='thoughtl شركة محمد هدّي، مطوّر Shopify أول ينضمّ إلى العلامات التجارية بعقد شهري لبناء متاجرها والعناية بها: القوالب والتطبيقات والسلة وصفحة الدفع والسرعة وإمكانية الوصول.',
   og='مطوّر Shopify أول واحد يتعلّم متجرك ويبقى معه، شهرًا بعد شهر.',
   skip='انتقل إلى المحتوى', home='thoughtl، الصفحة الرئيسية',
-  nav=[('#me','من أنا'),('#work','الأعمال'),('#retainer','طريقة العمل'),('#accessibility','إمكانية الوصول')],
+  nav=[('#me','من أنا'),('#work','الأعمال'),('#working-together','طريقة العمل'),('#accessibility','إمكانية الوصول')],
   other=('English','en'), email_btn='راسلني', theme='المظهر: حسب الجهاز', pause='إيقاف حركة القماش',
   h1='مطوّر Shopify لمتجرك، شهرًا بعد شهر.',
   lead='أنا محمد هدّي، و<span lang="en">thoughtl</span> شركتي. أنضمّ إلى العلامات التجارية على Shopify بعقد شهري، وأعتني بمتجرها كأني جزء من فريقها.',
@@ -172,11 +172,11 @@ AR.update(
 # Source: /mnt/project-files/thoughtl-site-research/neon-about-page-text-2026-12-21.md
 # Slots Neon's text doesn't fill are set to None and left out of the page.
 EN.update(
-  title='thoughtl: Shopify development on a retainer',
-  desc='Mohamed Haddi, senior Shopify developer at thoughtl, joins brands on a monthly retainer for themes, apps, cart and checkout, speed, and accessibility.',
-  og='I join Shopify brands on a monthly retainer to build and look after their store.',
-  h1='Senior Shopify developer on a monthly retainer',
-  lead="I'm Mohamed Haddi, and thoughtl is my company. I work with Shopify brands on a part-time or full-time monthly retainer, joining your team to build and look after your store.",
+  title='thoughtl: Senior Shopify developer for your team',
+  desc='Mohamed Haddi, senior Shopify developer at thoughtl, joins Shopify brands long-term for themes, apps, cart and checkout, speed, and accessibility.',
+  og='I join Shopify brands long-term as part of their team to build and look after their store.',
+  h1='Senior Shopify developer, part of your team',
+  lead="I'm Mohamed Haddi, and thoughtl is my company. I join Shopify brands long-term as part of their team to build and look after their store.",
   bio_label='About me',
   bio=["I'm a senior Shopify developer based in Morocco, building for the web since 2014. Since August 2022, I've worked with a US Shopify agency on its clients' stores, shipping over 500 tasks across 60+ clients. In February 2025, I set up thoughtl, my own company, to run that work.",
        "I'm both a designer and a developer. I hold degrees in web development and graphic design, trained in C and C++ at 1337 (42 network), and spent years doing branding, UI/UX, and front-end work before focusing on Shopify.",
@@ -204,7 +204,7 @@ EN.update(
          "Bundles appeared as a single closed line in the cart, and duplicate bundles confused warehouse staff. I built expandable bundle lines in both the cart drawer and cart page so shoppers see every jar, and labeled each bundle's jars for packing after the bundle app's own team said it couldn't be done."),
         ('Bathroom fixtures store','Speed fixes without removing existing apps','LCP 1.76 s, rated Good',
          "An SEO agency had flagged the store as slow. I scoped each app's scripts to load only on the pages that use them, removed duplicate tracking tags, preloaded the main image, and reserved space in the product gallery so the layout stops shifting. Layout shift dropped 25% in real visitor data.")],
-  note="Store names stay off this page to protect clients' privacy. I share the full portfolio, with store names and screenshots, on request. <a href=\"mailto:mohamed@haddi.me\">Request the full portfolio</a>",
+  note="Store names stay off this page to protect clients' privacy. Email <a href=\"mailto:mohamed@haddi.me\">mohamed@haddi.me</a> to see the full portfolio with store names and screenshots, or to talk about working together.",
   quotes=[('"It works flawlessly."','Appliance retailer, on a free-gift discount Function'),
           ('"Thank you so much for your persistence to find a solution!"','Spice brand, on the bundle cart')],
   a11y_h='Accessibility',
@@ -215,11 +215,11 @@ EN.update(
             'Manual keyboard and screen reader testing, because automated scans only catch part of the picture.',
             'Color contrast checked against real rendered colors, including text placed over images and video.',
             'Every finding documented with location, impact, and fix, then resolved in code and re-tested.'],
-  faq_h='How a retainer works',
-  faq_intro='What working together on a monthly retainer looks like.',
-  faq=[('What does a retainer look like?', 'We agree on a set number of hours or days each month, and you work with me every time.',
-        ['<strong>Part-time:</strong> A set number of hours (for example, two to three days a week) for stores with a steady backlog and someone in-house setting priorities.',
-         '<strong>Full-time:</strong> My full working week as your Shopify developer, in your Slack, project board, and stand-ups, on a monthly or day rate.']),
+  faq_h='Working together',
+  faq_intro='What long-term work with your team looks like in practice.',
+  faq=[('What does the arrangement look like?', 'I prefer long-term work with a brand as part of its team. Depending on how your team hires, it can be set up as a salaried position, a contract, or a monthly retainer. Either way, you work with me every time.',
+        ['<strong>Part-time:</strong> A set number of hours each month (for example, two to three days a week) for a store with a steady backlog and someone in-house setting priorities.',
+         '<strong>Full-time:</strong> My full working week as your Shopify developer, in your Slack, project board, and stand-ups.']),
        ('How does the work run?', None,
         ["I read your store's code and data first and write down the one rule the build must not break. Every change is checked against it.",
          'I build with AI coding agents following rules I write for each project and review every commit myself. On larger builds, a second agent summarizes each commit and flags what to question.',
@@ -232,14 +232,14 @@ EN.update(
          'Before each release, I test in a real browser, including parts of the store outside the task, and run security scans.',
          'After release, I check the live store again. If anything ever reaches production by mistake, it gets rolled back cleanly.']),
        ('How do we start?', None,
-        ["Email me your store's URL and what's on your list.",'I look through your store, and we go over the list together on a call.','We start with one small piece of work so you can see how I work before committing to a retainer.'], 'ol'),
+        ["Email me your store's URL and what's on your list.",'I look through your store, and we go over the list together on a call.','We start with one small piece of work so you can see how I work before committing long-term.'], 'ol'),
        ('What languages do you work in?', 'English and Arabic.', None)],
   contact_h="Let's look at your store",
   contact_p="Send me your store's address and what's on your list. I'll reply with a few times for a call.",
   footer_co="thoughtl SARL AU, Morocco. This site sets no cookies and doesn't track visitors.", footer_priv=None,
   footer_on='On this page', footer_site='Site', footer_contact='Contact',
   skip='Skip to main content', email_btn='Email me',
-  nav=[('#me','About'),('#work','Work'),('#retainer','Retainer'),('#accessibility','Accessibility')])
+  nav=[('#me','About'),('#work','Work'),('#working-together','Working together'),('#accessibility','Accessibility')])
 
 ICON_THEME = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg>'
 ICON_PAUSE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 7v10M15 7v10"/></svg>'
@@ -405,7 +405,7 @@ def page(d):
     </div>
   </section>
 
-  <section class="faq" id="retainer" aria-labelledby="faq-h">
+  <section class="faq" id="working-together" aria-labelledby="faq-h">
     <div class="wrap grid">
       <div class="intro" data-reveal>
         <h2 id="faq-h">{d['faq_h']}</h2>

@@ -14,7 +14,10 @@
   };
   const t = ar
     ? { system:'المظهر: حسب الجهاز', light:'المظهر: فاتح', dark:'المظهر: داكن', pause:'إيقاف حركة القماش', play:'تشغيل حركة القماش' }
-    : { system:'Theme: same as your device', light:'Theme: light', dark:'Theme: dark', pause:'Pause the moving cloth', play:'Play the moving cloth' };
+    // English labels are Neon's (round 5). The button names what a press does next: from the device's theme it goes
+    // to light, from light to dark, from dark back to the device's. Neon gave no label for that last step, so it keeps
+    // the earlier words until the next text round.
+    : { system:'Switch to light theme', light:'Switch to dark theme', dark:'Theme: same as your device', pause:'Pause background animation', play:'Play background animation' };
 
   // theme: the device's by default, then light, then dark
   const themeBtn = document.getElementById('theme');
