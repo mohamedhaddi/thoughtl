@@ -264,7 +264,7 @@ def ld(d):
     return json.dumps(g, ensure_ascii=False, indent=1)
 
 def page(d):
-    PREVIEW_HEAD = ";for(const k of ['header','contact','footer']){var v=localStorage.getItem('v-'+k);if(v&&!['cloth','horizon','auto','hide','solid','glass'].includes(v))document.documentElement.dataset[k]=v}" if PREVIEW else ''
+    PREVIEW_HEAD = ";for(const k of ['footer']){var v=localStorage.getItem('v-'+k);if(v&&!['cloth','horizon','auto','hide','solid','glass'].includes(v))document.documentElement.dataset[k]=v}" if PREVIEW else ''
     P = d['depth']; ar = d['lang'] == 'ar'
     nav = ''.join(f'<li><a href="{h}">{t}</a></li>' for h, t in d['nav'])
     facts = ''.join(f'<li data-reveal><b><bdi dir="auto">{b}</bdi></b><span>{s}</span></li>' for b, s in d['facts'])   # the block follows the page direction; a figure with Arabic in it (ث) reads right to left, a bare figure stays as written
@@ -418,10 +418,6 @@ def page(d):
   <section class="contact" id="contact" aria-labelledby="ct-h">
     <div class="wrap">
       <div class="card" data-reveal>
-        <video class="film" muted loop playsinline preload="none" poster="{P}assets/media/poster-land.webp" aria-hidden="true" tabindex="-1">
-          <source src="{P}assets/media/cloth-land.webm" type="video/webm">
-          <source src="{P}assets/media/cloth-land.mp4" type="video/mp4">
-        </video>
         <canvas class="pane" aria-hidden="true"></canvas>
         <h2 id="ct-h">{d['contact_h']}</h2>
         <p>{d['contact_p']}</p>

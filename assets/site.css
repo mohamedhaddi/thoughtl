@@ -91,8 +91,8 @@ a:hover{text-decoration-thickness:2px}
    and eased; the stepped, film-like motion is kept for the cloth and the reveals. */
 .top{position:fixed;inset:0 0 auto;z-index:20;transition:background-color .5s var(--ease),-webkit-backdrop-filter .5s var(--ease),backdrop-filter .5s var(--ease)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
-.top.solid{background:var(--veil)}
-:root[data-header=frosted] .top.solid{background:color-mix(in srgb,var(--ground) 62%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.15);backdrop-filter:blur(18px) saturate(1.15)}
+/* his pick: the frosted bar, with no border */
+.top.solid{background:color-mix(in srgb,var(--ground) 62%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.15);backdrop-filter:blur(18px) saturate(1.15)}
 .brand{display:inline-flex;align-items:center;font-size:30px;text-decoration:none;color:var(--ink);padding-block:10px;transition:opacity .6s var(--ease) .15s,transform .9s var(--ease),visibility 0s}
 /* his idea: on arrival the cover's own logo is the only one. The header's links sit where the
    logo will be; once the cover's logo has scrolled away, the links glide back to the centre and
@@ -245,19 +245,12 @@ p{margin:0 0 16px;max-width:68ch}
 .faq .ans li{margin-bottom:8px;max-width:68ch}
 @media (max-width:904px){.faq .list,.faq .intro{grid-column:1/-1}}
 
-/* contact: the homepage's opening frames, the cloth at night. Three versions to try
-   (data-contact): moving (default) plays the cloth dark inside the card while it is in view,
-   quiet shows a still of it, faint, and plain is the night colour alone. */
+/* contact: his pick, the page's own cloth turned dark inside the card. site.js paints the one
+   video behind the page into the card's canvas, lined up with it. Without motion it is the
+   night colour alone. */
 .contact{padding-block:var(--section) calc(var(--section)/2)}
 .contact .card{position:relative;overflow:hidden;isolation:isolate;background:var(--night);color:var(--night-ink);padding:clamp(32px,6vw,88px)}
-.contact .card .film{position:absolute;inset:0;z-index:-1;width:100%;height:100%;max-width:none;object-fit:cover;filter:var(--card-filter,brightness(.3));opacity:var(--card-o,.9)}
-:root[data-contact=quiet] .contact .card .film{opacity:var(--card-quiet-o,.32)}
-:root[data-contact=plain] .contact .card .film{display:none}
-/* his idea: no picture of its own; the page's own cloth, turned dark only inside the card */
-:root[data-contact=window] .contact .card .film{display:none}
-/* window: the page's own cloth, drawn into the card from the one video behind the page */
-.contact .card .pane{position:absolute;inset:0;z-index:-1;width:100%;height:100%;display:none;opacity:var(--card-o,.9)}
-:root[data-contact=window] .contact .card .pane{display:block}
+.contact .card .pane{position:absolute;inset:0;z-index:-1;width:100%;height:100%;opacity:var(--card-o,.9)}
 .contact h2{font-size:clamp(36px,5vw,68px);max-width:14ch}
 .contact .card p{color:var(--night-muted);max-width:52ch}
 .contact .mail{font:400 clamp(26px,3.4vw,44px)/1.2 var(--display);color:var(--night-ink);overflow-wrap:anywhere}
@@ -319,12 +312,11 @@ footer.site[data-scene=tide] .scene-stage{-webkit-mask:linear-gradient(transpare
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .will{opacity:1;transform:none}
   .cover .centre{transform:none;opacity:1}
-  .cloth video,.contact .card .film{display:none}
+  .cloth video,.contact .card .pane{display:none}
   .mark .ray{opacity:1;transform:rotate(var(--r))}
   .mark .dot,.mark .word{opacity:1;transform:none}
 }
 :root.paused .cloth video{visibility:hidden}
-:root.paused .contact .card .film{opacity:var(--card-quiet-o,.32)}
 
 /* preview only: the versions panel (removed before going live) */
 .tryfont{position:fixed;inset-inline-end:16px;bottom:16px;z-index:30;background:var(--ground);color:var(--ink);border:1px solid var(--rule);font-size:14px;max-width:calc(100vw - 32px)}

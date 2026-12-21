@@ -29,19 +29,11 @@
     applyTheme(next);
   });
 
-  // the cloth: one video behind the page and one inside the contact card, calmer than real time
+  // the cloth: one video behind the page, calmer than real time
   const video = document.querySelector('.cloth video');
-  const film = document.querySelector('.contact .film');
   const pauseBtn = document.getElementById('pause');
-  let filmInView = false;
+  let cardInView = false;
   const paused = () => root.classList.contains('paused');
-  const syncFilm = () => {
-    if (!film) return;
-    const mode = root.dataset.contact || 'moving';
-    const want = filmInView && !paused() && !reduce && mode === 'moving';
-    if (want) { film.preload = 'auto'; film.play().catch(() => {}); } else film.pause();
-    syncPane?.();
-  };
   // the window version shows the page's own cloth inside the card. It draws the one video that is
   // already playing behind the page into a canvas, lined up with where that video sits on screen,
   // and darkens it. There is no second video to decode and nothing to keep in sync.
@@ -68,7 +60,7 @@
     paneCb = video.requestVideoFrameCallback ? video.requestVideoFrameCallback(paneLoop) : setTimeout(paneLoop, 42);
   };
   const syncPane = () => {
-    const want = !!pane && filmInView && root.dataset.contact === 'window' && !reduce;
+    const want = !!pane && cardInView && !reduce;
     if (want === paneOn) { if (want) paintPane(); return; }
     paneOn = want;
     if (want) paneLoop();
@@ -77,22 +69,22 @@
   // scrolling moves the card over the still video, so it is painted again on every scroll frame
   addEventListener('scroll', () => { if (paneOn) requestAnimationFrame(paintPane); }, { passive: true });
   addEventListener('resize', () => paneOn && paintPane());
+  video?.addEventListener('loadeddata', () => paneOn && paintPane());
   const setPaused = p => {
     root.classList.toggle('paused', p);
     if (video) p ? video.pause() : video.play().catch(() => {});
-    syncFilm();
+    syncPane();
     if (pauseBtn) { pauseBtn.setAttribute('aria-pressed', String(p)); pauseBtn.setAttribute('aria-label', p ? t.play : t.pause); pauseBtn.title = p ? t.play : t.pause; }
   };
-  for (const v of [video, film]) if (v) {
+  for (const v of [video]) if (v) {
     v.playbackRate = 0.7;
     v.addEventListener('loadedmetadata', () => { v.playbackRate = 0.7; });
     v.addEventListener('play', () => { v.playbackRate = 0.7; });
   }
   pauseBtn?.addEventListener('click', () => { const p = !paused(); store.set('motion', p ? 'off' : null); setPaused(p); });
-  if (film && 'IntersectionObserver' in window) {
-    new IntersectionObserver(([e]) => { filmInView = e.isIntersecting; syncFilm(); }, { rootMargin: '200px 0px' }).observe(film.closest('.card'));   // the card, which shows in every version
+  if (card && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => { cardInView = e.isIntersecting; syncPane(); }, { rootMargin: '200px 0px' }).observe(card);
   }
-  addEventListener('tl:variant', syncFilm);
 
   // the logo's opening plays once a visit: arriving from the homepage, switching language or
   // reloading shows it already drawn
