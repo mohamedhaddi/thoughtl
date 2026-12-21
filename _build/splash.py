@@ -144,9 +144,12 @@ sub("""            // Fallback in case resources take too long""",
 
             // Fallback in case resources take too long""")
 # 8. one page: scrolling down opens About; coming back up from About, the homepage is already settled
-sub("""            const animatedElements""", """            // back from About: the intro has played this visit, so the page arrives as it ends, the logo where it was
+sub("""            const animatedElements""", """            // the intro plays once a visit. Any way back here afterwards (scrolling up from About, the logo, the footer's
+            // Home link, Back, the Arabic page) arrives as it ends, the logo where it was. This is remembered in the tab's
+            // session rather than read from the referrer, which a browser or the page's host may leave empty.
             var fromAbout = false;
-            try { var ref = new URL(document.referrer); fromAbout = ref.origin === location.origin && /\\/about\\/(index\\.html)?$/.test(ref.pathname); } catch (e) {}
+            try { fromAbout = sessionStorage.getItem('tl-home') === '1'; sessionStorage.setItem('tl-home', '1'); } catch (e) {}
+            if (!fromAbout) { try { var ref = new URL(document.referrer); fromAbout = ref.origin === location.origin && /\\/about\\/(index\\.html)?$/.test(ref.pathname); } catch (e) {} }
             const animatedElements""")
 sub("""            // Check if video is already loaded""", """            if (fromAbout) {
                 startAnimations();
