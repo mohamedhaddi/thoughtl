@@ -108,11 +108,52 @@
     fio.observe(foot);
   }
 
+  // the night sky over the footer's dunes (his ask, Dec 21): in dark mode a star now and then brightens and fades,
+  // seconds apart and never in the same place, and far more rarely a faint meteor crosses. Nothing runs in light mode,
+  // with reduced motion or the pause button, or while the footer is off screen. Stars keep clear of the footer's text.
+  const stage = document.querySelector('footer.site .scene-stage'), site = document.querySelector('footer.site');
+  if (stage && site && !reduce && 'IntersectionObserver' in window) {
+    const sky = document.createElement('div'); sky.className = 'sky'; sky.setAttribute('aria-hidden', 'true'); site.prepend(sky);
+    let skyOn = false; new IntersectionObserver(([e]) => { skyOn = e.isIntersecting; }).observe(stage);
+    const night = () => getComputedStyle(root).colorScheme.includes('dark');
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    // a point in the sky: between a tenth and a half of the way down the picture, away from any line of text
+    const spot = () => {
+      const F = site.getBoundingClientRect(), S = stage.getBoundingClientRect();
+      const text = [...site.querySelectorAll('.wrap a, .wrap p')].map(el => el.getBoundingClientRect());
+      for (let i = 0; i < 12; i++) {
+        const x = rnd(16, F.width - 16), y = S.top - F.top + S.height * rnd(.12, .5);
+        if (!text.some(r => x > r.left - F.left - 24 && x < r.right - F.left + 24 && y > r.top - F.top - 24 && y < r.bottom - F.top + 24)) return [x, y];
+      }
+      return null;
+    };
+    const live = () => skyOn && night() && !paused() && !document.hidden;
+    const twinkle = () => {
+      if (live()) { const p = spot(); if (p) {
+        const s = document.createElement('i'); s.className = 'star';
+        s.style.cssText = `left:${p[0].toFixed(1)}px;top:${p[1].toFixed(1)}px;--o:${rnd(.35, .6).toFixed(2)};--t:${rnd(2.4, 3.6).toFixed(2)}s`;
+        s.addEventListener('animationend', () => s.remove()); sky.append(s);
+      } }
+      setTimeout(twinkle, rnd(3500, 11000));
+    };
+    const meteor = () => {
+      if (live()) { const p = spot(); if (p) {
+        const m = document.createElement('i'); m.className = 'meteor';
+        const dx = rnd(110, 190) * (Math.random() < .5 ? -1 : 1), dy = rnd(40, 80);
+        m.style.cssText = `left:${p[0].toFixed(1)}px;top:${p[1].toFixed(1)}px;--dx:${dx.toFixed(0)}px;--dy:${dy.toFixed(0)}px;--a:${(Math.atan2(dy, dx) * 180 / Math.PI + 180).toFixed(1)}deg`;
+        m.addEventListener('animationend', () => m.remove()); sky.append(m);
+      } }
+      setTimeout(meteor, rnd(40000, 90000));
+    };
+    setTimeout(twinkle, rnd(1500, 4000)); setTimeout(meteor, rnd(15000, 35000));
+  }
+
   // scroll, read at 12 frames a second so the page moves like film
   const top = document.querySelector('.top');
   const cover = document.querySelector('.cover');
+  top?.addEventListener('focusin', () => top.classList.remove('away'));
   const q = x => (Math.round(Math.min(1, Math.max(0, x)) * 12) / 12).toFixed(3);
-  let last = 0, queued = false, io = null;
+  let last = 0, queued = false, io = null, lastY = scrollY;
   function reveal(el) { el.classList.remove('will'); el.classList.add('shown'); io?.unobserve(el); }
   const frame = now => {
     queued = false;
@@ -129,6 +170,13 @@
     root.style.setProperty('--f', (Math.round(Math.min(1, Math.max(0, (innerHeight - cb) / (innerHeight * .5))) * 48) / 48).toFixed(3));
     // the header frosts once you scroll, and takes the logo once the cover's own logo has gone
     top?.classList.toggle('solid', y > 40);
+    // his pick (Dec 21): the header steps out of the way while you read down the page and comes back as soon as
+    // you head back up; near the top, or while something in it has focus, it stays
+    if (top) {
+      if (y <= 120 || top.contains(document.activeElement) || y < lastY - 6) top.classList.remove('away');
+      else if (y > lastY + 6) top.classList.add('away');
+      if (Math.abs(y - lastY) > 6 || y <= 120) lastY = y;
+    }
     top?.classList.toggle('with-mark', !hero || hero.getBoundingClientRect().bottom < 80);
     // a jump (a section link, a fast fling) shows everything it passed
     document.querySelectorAll('.will').forEach(el => { if (el.getBoundingClientRect().top < innerHeight * .92) reveal(el); });
