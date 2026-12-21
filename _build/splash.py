@@ -2,6 +2,7 @@
 """Makes the improved splash from the live index.html, keeping its look and every animation.
 Usage: python3 splash.py MASTER_HTML OUT_HTML [--preview]"""
 import sys, re
+from inside import INSIDE_JS
 src = open(sys.argv[1], encoding='utf-8').read(); PREVIEW = '--preview' in sys.argv
 def sub(old, new, count=1):
     global src
@@ -9,6 +10,8 @@ def sub(old, new, count=1):
     src = src.replace(old, new, count)
 about = 'about/index.html' if PREVIEW else 'about/'
 about_ar = 'ar/about/index.html' if PREVIEW else 'ar/about/'
+
+sub('<head>', '<head>\n    <script>' + INSIDE_JS + '</script>')
 
 # 1. head: honest description, lowercase name, self-hosted font, icons
 desc = 'thoughtl is the one-person Shopify development company of Mohamed Haddi. Themes, apps, cart and checkout, speed, and accessibility for Shopify brands.'   # Neon, site strings round (Dec 21)
@@ -140,18 +143,15 @@ sub("""            // Fallback in case resources take too long""",
                     var l = document.createElement('link'); l.rel = 'prefetch'; l.href = r[0]; l.as = r[1]; document.head.appendChild(l);
                 });
             });
-            // the About page then shows the logo already drawn, since it was just played here
-            try { sessionStorage.setItem('tl-mark', '1'); } catch (e) {}
             if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { video.pause(); }
 
             // Fallback in case resources take too long""")
 # 8. one page: scrolling down opens About; coming back up from About, the homepage is already settled
-sub("""            const animatedElements""", """            // the intro plays once a visit. Any way back here afterwards (scrolling up from About, the logo, the footer's
-            // Home link, Back, the Arabic page) arrives as it ends, the logo where it was. This is remembered in the tab's
-            // session rather than read from the referrer, which a browser or the page's host may leave empty.
-            var fromAbout = false;
-            try { fromAbout = sessionStorage.getItem('tl-home') === '1'; sessionStorage.setItem('tl-home', '1'); } catch (e) {}
-            if (!fromAbout) { try { var ref = new URL(document.referrer); fromAbout = ref.origin === location.origin && /\\/about\\/(index\\.html)?$/.test(ref.pathname); } catch (e) {} }
+sub("""            const animatedElements""", """            // the intro plays when the homepage is loaded for itself (first visit, reload, the address typed, a bookmark,
+            // a link from elsewhere, a new tab). Coming back from inside the site (scrolling up from About, the logo, the
+            // footer's Home link, the Arabic page, Back or Forward) it arrives as it ends, the logo where it was.
+            // window.tlInside comes from the shared check at the top of the head (_build/inside.py).
+            var fromAbout = !!window.tlInside;
             const animatedElements""")
 sub("""            // Check if video is already loaded""", """            if (fromAbout) {
                 startAnimations();
@@ -160,7 +160,7 @@ sub("""            // Check if video is already loaded""", """            if (fr
             }
             // the About page is the rest of this page: scrolling or swiping down, or the arrow keys, go there
             var gone = false, push = 0, touchY = null;
-            function goAbout() { if (!gone) { gone = true; location.href = document.querySelector('.enter a').href; } }
+            function goAbout() { if (!gone) { gone = true; if (window.tlLeave) window.tlLeave(); location.href = document.querySelector('.enter a').href; } }
             addEventListener('wheel', function (e) {
                 if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
                 if (e.deltaY <= 0) { push = 0; return; }

@@ -88,19 +88,16 @@
     new IntersectionObserver(([e]) => { cardInView = e.isIntersecting; syncPane(); }, { rootMargin: '200px 0px' }).observe(card);
   }
 
-  // the logo's opening plays once a visit: arriving from the homepage, switching language or
-  // reloading shows it already drawn
+  // the logo's opening plays when the page is loaded for itself (first visit, reload, the address typed, a
+  // bookmark, a link from elsewhere, a new tab). Coming from inside the site (the homepage, the other language,
+  // Back or Forward) the logo is already drawn, as it was on the page before. The site's own links and moves leave
+  // a one-shot mark for the next page, since the referrer can be empty on some hosts and browsers.
   const head = document.querySelector('.brand .mark');
   const hero = document.querySelector('.cover .mark');
   const foot = document.querySelector('footer.site .mark');
-  // the homepage has just played the same opening on the same logo in the same spot, so coming from it the logo stays as it is
-  const homeLink = document.querySelector('a.brand')?.href;
-  const fromHome = !!homeLink && !!document.referrer && [homeLink, new URL('index.html', homeLink).href].includes(document.referrer.split(/[?#]/)[0]);
-  if (fromHome) session.set('tl-mark', '1');
-  if (!reduce && !session.get('tl-mark')) {
+  if (!reduce && !window.tlInside) {
     hero?.classList.add('play', 'glow');
     head?.classList.add('play');
-    session.set('tl-mark', '1');
   }
   if (foot && !reduce && 'IntersectionObserver' in window) {
     const fio = new IntersectionObserver(([e]) => {
@@ -194,7 +191,7 @@
     const home = document.querySelector('a.brand')?.href;
     let restedAt = scrollY === 0 ? performance.now() : 0, pull = 0, gone = false, touchY = null;
     const rested = () => scrollY <= 0 && restedAt && performance.now() - restedAt > 450;
-    const goHome = () => { if (home && !gone) { gone = true; location.href = home; } };
+    const goHome = () => { if (home && !gone) { gone = true; window.tlLeave?.(); location.href = home; } };
     addEventListener('scroll', () => { restedAt = scrollY <= 0 ? performance.now() : 0; pull = 0; }, { passive: true });
     addEventListener('wheel', e => {
       if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;

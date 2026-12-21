@@ -6,6 +6,7 @@ pages also work where folders don't resolve to index.html."""
 import json, sys, html, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import logo
+from inside import INSIDE_JS
 
 OUT = pathlib.Path(sys.argv[1]); PREVIEW = '--preview' in sys.argv
 SITE = 'https://thoughtl.com'
@@ -361,6 +362,7 @@ def page(d):
 <link rel="preload" href="{P}assets/media/poster-port.webp" as="image" media="(max-aspect-ratio: 3/4)">
 <link rel="stylesheet" href="{P}assets/fonts.css">
 <link rel="stylesheet" href="{P}assets/site.css">
+<script>{INSIDE_JS}</script>
 <script>try{{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem('motion')==='off')document.documentElement.classList.add('paused'){PREVIEW_HEAD}}}catch(e){{}}</script>
 <script type="application/ld+json">
 {ld(d)}
