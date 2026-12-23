@@ -9,7 +9,7 @@ The company name is always written "thoughtl" in lowercase, including at the sta
 ## Facts
 
 - thoughtl is a SARL AU registered in Morocco.
-- Work covers Shopify themes, cart and checkout, custom apps and Shopify Functions, site speed, WCAG 2.2 AA accessibility, and AI features built on the store's own product data.
+- Work covers Shopify themes, cart and checkout, custom apps and Shopify Functions, conversion and A/B testing, site speed, WCAG 2.2 AA accessibility, and AI features built on the store's own product data.
 - Since 2022, Mohamed Haddi has worked as a senior developer with a US Shopify agency, shipping 500+ tasks across 60+ clients.
 - Languages: English and Arabic.
 - Contact: mohamed@haddi.me
@@ -17,5 +17,5 @@ The company name is always written "thoughtl" in lowercase, including at the sta
 ## Pages
 
 - [Homepage](https://thoughtl.com/): Introduces thoughtl and links to the About page.
-- [About](https://thoughtl.com/about/): Full details on Mohamed Haddi's background, services, anonymized work examples, accessibility audits, how he works with teams, and contact information.
+- [About](https://thoughtl.com/about/): Full details on Mohamed Haddi's background, services, anonymized work examples, conversion and A/B testing, accessibility audits, how he works with teams, and contact information.
 - [Arabic version](https://thoughtl.com/ar/about/): Arabic-language version of the site.

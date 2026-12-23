@@ -20,7 +20,7 @@ sub("""                right: 20px;
                 top: -16px;""")
 
 # 1. head: honest description, lowercase name, self-hosted font, icons
-desc = 'thoughtl is the one-person Shopify development company of Mohamed Haddi. Themes, apps, cart and checkout, speed, and accessibility for Shopify brands.'   # Neon, site strings round (Dec 21)
+desc = 'thoughtl is the one-person Shopify development company of Mohamed Haddi. Themes, apps, cart and checkout, conversion and A/B testing, speed, and accessibility for Shopify brands.'   # Neon, site strings round (Dec 21)
 social = "thoughtl is Mohamed Haddi's one-person Shopify development company, working with brands on their stores."   # Neon
 sub('<title>thoughtl</title>\n    <meta name="title" content="thoughtl">', '<title>thoughtl: Shopify development by Mohamed Haddi</title>')
 sub('<meta name="description" content="thoughtl - Digital solutions spanning development and design.">', '<meta name="description" content="' + desc + '">')
@@ -128,7 +128,7 @@ src = re.sub(r'<script type="application/ld\+json">.*?</script>', '''<script typ
             {"@type": "WebSite", "@id": "https://thoughtl.com/#website", "name": "thoughtl", "url": "https://thoughtl.com/", "inLanguage": ["en", "ar"], "publisher": {"@id": "https://thoughtl.com/#org"}},
             {"@type": "ProfessionalService", "@id": "https://thoughtl.com/#org", "name": "thoughtl", "url": "https://thoughtl.com/",
              "logo": "https://thoughtl.com/assets/img/icon-512.png", "email": "mohamed@haddi.me",
-             "description": "thoughtl is a one-person Shopify development company founded in Morocco by senior Shopify developer Mohamed Haddi. It works with Shopify brands on themes, cart and checkout, custom apps, Shopify Functions, site speed, WCAG 2.2 AA accessibility, and AI features built on the store's own product data, in English and Arabic.",
+             "description": "thoughtl is a one-person Shopify development company founded in Morocco by senior Shopify developer Mohamed Haddi. It works with Shopify brands on themes, cart and checkout, custom apps, Shopify Functions, conversion and A/B testing, site speed, WCAG 2.2 AA accessibility, and AI features built on the store's own product data, in English and Arabic.",
              "disambiguatingDescription": "The company name is always written in lowercase, as thoughtl, including at the start of a sentence, in headlines and in titles. It is not written Thoughtl or THOUGHTL.",
              "address": {"@type": "PostalAddress", "addressCountry": "MA"},
              "founder": {"@id": "https://thoughtl.com/#mohamed"}},
